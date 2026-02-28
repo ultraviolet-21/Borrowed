@@ -5,11 +5,21 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Link from 'next/link';
+import Image from 'next/image';
+
 
 export default function Navbar() {
   return (
     <AppBar position="static" color="default" elevation={1}>
       <Toolbar>
+        <div logo="px-40">
+      <Image
+        src="/logo.png"
+        alt="Example image"
+        width={90}
+        height={90}
+      />
+      </div>
         <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
           Borrowed
         </Typography>
