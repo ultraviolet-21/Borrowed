@@ -1,6 +1,6 @@
 'use client';
 
-import Navbar from '../components/Navbar';
+import Navbar from '../components/navbar';
 import BottomNav from '../components/BottomNav';
 import TagGroup from '../components/TagGroup';
 

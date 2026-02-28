@@ -12,14 +12,16 @@ export default function Navbar() {
   return (
     <AppBar position="static" color="default" elevation={1}>
       <Toolbar>
-        <div logo="px-40">
+        
+      <Box sx={{ p: 2 }}> {/* 16px padding on all sides */}
       <Image
         src="/logo.png"
         alt="Example image"
         width={90}
         height={90}
       />
-      </div>
+      </Box>
+
         <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
           Borrowed
         </Typography>
