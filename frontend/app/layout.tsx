@@ -1,9 +1,7 @@
 'use client';
 
 import Navbar from '../components/Navbar';
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
-import theme from './theme/theme';
+import BottomNav from '../components/BottomNav';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +9,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Navbar />
         {children}
+        <BottomNav />
       </body>
     </html>
   );
