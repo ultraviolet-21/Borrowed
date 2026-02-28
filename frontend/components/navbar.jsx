@@ -26,8 +26,8 @@ export default function Navbar() {
           Borrowed
         </Typography>
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <Button component={Link} href="/sell" color="inherit">Sell</Button>
           <Button component={Link} href="/feed" color="inherit">Feed</Button>
+          <Button component={Link} href="/sell" color="inherit">Sell</Button>
           <Button component={Link} href="/messages" color="inherit">Messages</Button>
           <Button component={Link} href="/profile" color="inherit">Profile</Button>
         </Box>
