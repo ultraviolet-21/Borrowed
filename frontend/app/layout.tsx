@@ -12,7 +12,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         {children}
         <BottomNavWrapper />
-        <TagGroup />
         <BottomNav />
       </body>
     </html>
