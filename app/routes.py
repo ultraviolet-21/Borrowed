@@ -12,6 +12,10 @@ from datetime import datetime
 
 bp = Blueprint("main", __name__)
 
+@bp.route('/health', methods=['GET'])
+def health_check():
+    return jsonify({"status": "up"}), 200
+
 @bp.route("/signUp")
 def signUp():
     repo = UserRepository()
