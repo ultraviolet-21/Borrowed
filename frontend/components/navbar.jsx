@@ -15,7 +15,7 @@ export default function Navbar() {
         
       <Box 
       component="a"
-      href="/feed"
+      href="/home"
       sx={{ p: 2 }}>
       <Image
         src="/logo.png"
@@ -27,7 +27,7 @@ export default function Navbar() {
 
       <Box
       component="a" // Render the Box as an anchor tag
-      href= "/feed"// Specify the destination URL
+      href= "/home"// Specify the destination URL
       rel="noopener noreferrer" // Recommended for security when using target="_blank"
       underline="none"
       sx={{
