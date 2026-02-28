@@ -21,20 +21,19 @@ const mockItems = [
 ];
 
 export default function FeedPage() {
-  const [selected, setSelected] = useState('Spices');
+  const [selected, setSelected] = useState<string[]>(['Spices']);
 
   return (
     <Box sx={{ p: 2, pb: 10 }}>
       {/* Category chips */}
-      <Box sx={{ display: 'flex', gap: 1, overflowX: 'auto', mb: 3, pb: 1 }}>
+      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3, pb: 1, justifyContent: 'center' }}>
         {categories.map((cat) => (
           <Chip
             key={cat}
             label={cat}
-            onClick={() => setSelected(cat)}
-            variant={selected === cat ? 'filled' : 'outlined'}
-            color={selected === cat ? 'primary' : 'default'}
-            sx={{ borderRadius: 5 }}
+            onClick={() => setSelected(prev => prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat])}
+            variant={selected.includes(cat) ? 'filled' : 'outlined'}
+            color={selected.includes(cat) ? 'primary' : 'default'}
           />
         ))}
       </Box>
