@@ -22,10 +22,30 @@ export default function Navbar() {
       />
       </Box>
 
-        <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+      <Box
+      component="a" // Render the Box as an anchor tag
+      href= "/feed"// Specify the destination URL
+      rel="noopener noreferrer" // Recommended for security when using target="_blank"
+      underline="none"
+      sx={{
+        display: 'block', // Ensures the box takes up a block of space
+        padding: 2,
+        textDecoration: 'none',
+        color: 'black',
+        border: '0px dashed grey',
+        '&:hover': {
+          cursor: 'pointer', // Changes the cursor to a pointer
+        },
+      }}
+    >
+      <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
           Borrowed
         </Typography>
-        <Box sx={{ display: 'flex', gap: 1 }}>
+      
+    </Box>
+
+        
+        <Box sx={{ display: 'flex', width: '100%',  gap: 1,  justifyContent: 'flex-end'}}>
           
           <PageTabs />
           
