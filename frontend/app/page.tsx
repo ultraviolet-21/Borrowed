@@ -7,10 +7,10 @@ import Divider from '@mui/material/Divider';
 import GoogleIcon from '@mui/icons-material/Google';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Playfair_Display } from 'next/font/google';
 import { useRouter } from 'next/navigation';
+import { Inria_Serif } from 'next/font/google';
 
-const playfair = Playfair_Display({ subsets: ['latin'] });
+const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 
 export default function LoginPage() {
   const router = useRouter();
@@ -28,10 +28,10 @@ export default function LoginPage() {
       mx: 'auto',
     }}>
       <Image src="/borrowed login page.png" alt="Borrowed logo" width={150} height={150} />
-      <Typography variant="h4" fontWeight="bold" className={playfair.className}>
+      <Typography sx={{ fontFamily: inriaSerif.style.fontFamily, fontSize: 32, fontWeight: 'regular' }}>
         Borrowed
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 2, fontFamily: inriaSerif.style.fontFamily, fontSize: 32, fontWeight: 'regular' }}>
         Borrow and share with your community
       </Typography>
       <TextField fullWidth label="Email or Username" variant="outlined" size="small" />
