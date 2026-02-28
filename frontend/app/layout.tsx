@@ -2,6 +2,7 @@
 
 import Navbar from '../components/Navbar';
 import BottomNav from '../components/BottomNav';
+import TagGroup from '../components/TagGroup';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,6 +10,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Navbar />
         {children}
+        <TagGroup />
         <BottomNav />
       </body>
     </html>
