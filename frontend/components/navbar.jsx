@@ -13,7 +13,10 @@ export default function Navbar() {
     <AppBar position="static" color="default" elevation={1}>
       <Toolbar>
         
-      <Box sx={{ p: 2 }}> {/* 16px padding on all sides */}
+      <Box 
+      component="a"
+      href="/feed"
+      sx={{ p: 2 }}>
       <Image
         src="/logo.png"
         alt="Example image"
