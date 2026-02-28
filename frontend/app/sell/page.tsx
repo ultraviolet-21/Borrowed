@@ -7,6 +7,7 @@ import ListItem from '@mui/material/ListItem';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
+import DoneIcon from '@mui/icons-material/Done';
 
 const categories = ['Clothes', 'Electronics', 'Toys', 'Furniture', 'Jewelry', 'Services'];
 
@@ -24,8 +25,15 @@ export default function SellPage() {
             key={cat}
             label={cat}
             onClick={() => setSelected(prev => prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat])}
-            variant={selected.includes(cat) ? 'filled' : 'outlined'}
-            color={selected.includes(cat) ? 'primary' : 'default'}
+            icon={selected.includes(cat) ? <DoneIcon sx={{ color: 'white !important' }} /> : undefined}
+            sx={selected.includes(cat) ? {
+              backgroundColor: '#000000',
+              color: 'white',
+            } : {
+              border: 'none',
+              backgroundColor: '#f5f5f5',
+              color: '#000000',
+            }}
           />
         ))}
       </Box>
