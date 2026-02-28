@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageTabs from './PageTabs';
+import NotificationDrawer from '@/components/NotificationDrawer';
 
 export default function Navbar() {
   return (
