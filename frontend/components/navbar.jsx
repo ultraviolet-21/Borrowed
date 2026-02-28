@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Link from 'next/link';
 import Image from 'next/image';
-
+import PageTabs from './PageTabs';
 
 export default function Navbar() {
   return (
@@ -26,10 +26,9 @@ export default function Navbar() {
           Borrowed
         </Typography>
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <Button component={Link} href="/feed" color="inherit">Feed</Button>
-          <Button component={Link} href="/sell" color="inherit">Sell</Button>
-          <Button component={Link} href="/messages" color="inherit">Messages</Button>
-          <Button component={Link} href="/profile" color="inherit">Profile</Button>
+          
+          <PageTabs />
+          
         </Box>
       </Toolbar>
     </AppBar>
