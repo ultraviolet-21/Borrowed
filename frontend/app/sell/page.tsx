@@ -7,7 +7,9 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import DoneIcon from '@mui/icons-material/Done';
+import { Inter } from 'next/font/google';
 
+const inter = Inter({ subsets: ['latin'] });
 const categories = ['Clothes', 'Electronics', 'Toys', 'Furniture', 'Jewelry', 'Services'];
 
 const mockItems = [
@@ -55,14 +57,14 @@ export default function SellPage() {
                 <CardMedia
                   component="img"
                   height="160"
-                  image="/placeholder.png"
+                  image="https://placehold.co/600x400?text=Image+Placeholder"
                   alt={item.title}
-                  sx={{ bgcolor: '#f0f0f0', objectFit: 'cover' }}
+                  sx={{ bgcolor: '#f0f0f0', objectFit: 'cover'}}
                 />
                 <CardContent>
-                  <Typography variant="subtitle1" fontWeight="bold">{item.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">Brand: {item.brand}</Typography>
-                  <Typography variant="body2" color="text.secondary">Material: {item.material}</Typography>
+                  <Typography variant="subtitle1" fontWeight="bold" sx={{ fontFamily: inter.style.fontFamily, fontSize: 16, fontWeight: 600 }}>{item.title}</Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ fontFamily: inter.style.fontFamily, fontSize: 14, fontWeight: 400 }}>Brand: {item.brand}</Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ fontFamily: inter.style.fontFamily, fontSize: 1, fontWeight: 400 }}>Material: {item.material}</Typography>
                 </CardContent>
               </Card>
             </Box>
