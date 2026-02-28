@@ -7,9 +7,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   return (
     <html lang="en">
-      <body>
-        {pathname !== '/' && <Navbar />}
-        {children}
+      <body style={{ margin: 0 }}>
+        <div style={{ position: 'sticky', top: 0, zIndex: 1100 }}>
+          {pathname !== '/' && <Navbar />}
+        </div>
+        <div>
+          {children}
+        </div>
         <BottomNavWrapper />
       </body>
     </html>
