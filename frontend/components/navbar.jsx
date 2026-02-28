@@ -35,7 +35,7 @@ export default function Navbar() {
       underline="none"
       sx={{
         display: 'block', // Ensures the box takes up a block of space
-        padding: 2,
+       
         textDecoration: 'none',
         color: 'black',
         border: '0px dashed grey',
