@@ -12,11 +12,11 @@ jwt = JWTManager()
 cors = CORS()
 
 load_dotenv()
-my_secret = os.environ.get("SECRET_KEY")
+#my_secret = os.environ.get("SECRET_KEY")
 
 def create_app(config_class=Config):
     app = Flask(__name__)
-    app.secret_key = my_secret
+    #app.secret_key = my_secret
 
     app.config.from_object(config_class)
 
