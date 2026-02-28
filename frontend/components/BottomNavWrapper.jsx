@@ -4,6 +4,6 @@ import BottomNav from './BottomNav';
 
 export default function BottomNavWrapper() {
   const pathname = usePathname();
-  if (pathname === '/' || pathname === '/messages') return null;
+  if (pathname === '/' || pathname === '/messages' || pathname === '/profile') return null;
   return <BottomNav />;
 }
