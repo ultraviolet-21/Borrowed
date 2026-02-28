@@ -56,7 +56,7 @@ export default function SellPage() {
               <Card elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 2 }}>
                 <CardMedia
                   component="img"
-                  height="160"
+                  height="240"
                   image="https://placehold.co/600x400?text=Image+Placeholder"
                   alt={item.title}
                   sx={{ bgcolor: '#f0f0f0', objectFit: 'cover'}}

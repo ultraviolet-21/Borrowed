@@ -7,7 +7,9 @@ import Box from '@mui/material/Box';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageTabs from './PageTabs';
-import NotificationDrawer from '@/components/NotificationDrawer';
+import { Inria_Serif } from 'next/font/google';
+
+const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 
 export default function Navbar() {
   return (
@@ -42,7 +44,7 @@ export default function Navbar() {
         },
       }}
     >
-      <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+      <Typography variant="h6" sx={{ flexGrow: 1, fontFamily: inriaSerif.style.fontFamily, fontSize: 32, fontWeight: 'regular' }}>
           Borrowed
         </Typography>
       
