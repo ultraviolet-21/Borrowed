@@ -5,8 +5,8 @@ from typing import List, Optional
 import datetime
 
 
-class TodoRepository:
-    """Repository class for managing Todos, Lists, and Users."""
+class UserRepository:
+    """Repository class for managing Users"""
 
     class RepositoryError(Exception):
         pass

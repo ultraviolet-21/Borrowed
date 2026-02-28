@@ -7,10 +7,17 @@ from flask import (
     url_for,
     Blueprint
 )
+from flask_jwt_extended import jwt_required, get_jwt_identity
 from werkzeug.security import check_password_hash, generate_password_hash
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+from repositories import UserRepository
+from models import db, Post
 
 bp = Blueprint("main", __name__)
+
+@bp.route('/health', methods=['GET'])
+def health_check():
+    return jsonify({"status": "up"}), 200
 
 @bp.route("/signUp")
 def signUp():
@@ -38,7 +45,7 @@ def login_post():
     if not email or not password:
         return jsonify({"error": "Missing credentials"}), 400
 
-    user_repo = TodoRepository()
+    user_repo = UserRepository()
     user = user_repo.get_by_email(email)
 
     if user and check_password_hash(user.password_hash, password):
@@ -47,8 +54,44 @@ def login_post():
 
     return jsonify({"error": "Could not log you in, check your credentials"}), 401
 
+@posts_bp.route("/posts", methods=["POST"])
+@jwt_required()
+def create_post():
 
-    
+    current_user_id = get_jwt_identity()
+    data = request.get_json()
+
+    category = data.get("category")
+    post_text = data.get("post_text")
+
+    # Validate input
+    if not category or not post_text:
+        return jsonify({"error": "Category and post_text are required"}), 400
+
+    # Set expiration (3 days)
+    expires = datetime.now(timezone.utc) + timedelta(days=3)
+
+    new_post = Post(
+        category=category.strip(),
+        post_text=post_text.strip(),
+        user_id=current_user_id,
+        expires_at=expires
+        # created_at auto-handled
+        # status auto = "open"
+    )
+
+    db.session.add(new_post)
+    db.session.commit()
+
+    return jsonify({
+        "id": new_post.id,
+        "category": new_post.category,
+        "post_text": new_post.post_text,
+        "status": new_post.status,
+        "created_at": new_post.created_at.isoformat(),
+        "expires_at": new_post.expires_at.isoformat(),
+        "user_id": new_post.user_id
+    }), 201
 
 @bp.route("/logout", methods = ["POST"])
 def logout():
