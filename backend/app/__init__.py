@@ -9,15 +9,10 @@ from flask_jwt_extended import JWTManager
 # Load environment variables
 load_dotenv()
 
-<<<<<<< HEAD
-
-
-def create_app(config_class=Config):
-=======
+# Initialize JWT globally
 jwt = JWTManager()
 
 def create_app():
->>>>>>> 37931db (db and frontend work together)
     app = Flask(__name__)
 
     # Basic config
@@ -27,14 +22,10 @@ def create_app():
     # Enable CORS for frontend
     CORS(app, origins=["http://localhost:3000"])
 
-<<<<<<< HEAD
-    # Register routes
-=======
     # Initialize JWT
     jwt.init_app(app)
 
     # Register routes blueprint
->>>>>>> 37931db (db and frontend work together)
     from backend.app.routes import bp
     app.register_blueprint(bp)
 
