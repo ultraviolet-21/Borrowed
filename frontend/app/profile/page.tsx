@@ -15,7 +15,6 @@ import ListItemText from '@mui/material/ListItemText';
 const sidebarOptions = [
   'Edit Profile',
   'Change Password',
-  'Apps and Websites',
   'Email and SMS',
   'Push Notifications',
   'Manage Contacts',
@@ -31,6 +30,7 @@ export default function ProfilePage() {
   const [bio, setBio] = useState('');
   const [email, setEmail] = useState('jane@example.com');
   const [phone, setPhone] = useState('');
+  const [addy, setAdress] = useState('');
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -103,6 +103,10 @@ export default function ProfilePage() {
               <Box>
                 <Typography variant="caption" color="text.secondary">Username</Typography>
                 <TextField fullWidth size="small" value={username} onChange={(e) => setUsername(e.target.value)} />
+              </Box>
+              <Box>
+                <Typography variant="caption" color="text.secondary">Address</Typography>
+                <TextField fullWidth size="small" placeholder="Add address" value={addy} onChange={(e) => setAdress(e.target.value)} />
               </Box>
               <Box>
                 <Typography variant="caption" color="text.secondary">Bio</Typography>
