@@ -7,6 +7,15 @@ backend/*.db
 backend/.env
 backend/instance/
 
+__pycache__/
+*.pyc
+bin
+lib
+include/site
+var
+.vscode
+*.db
+
 # =========================
 # Frontend (Next.js)
 # =========================

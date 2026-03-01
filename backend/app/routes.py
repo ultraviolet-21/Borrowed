@@ -10,14 +10,16 @@ from flask import (
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import datetime, timezone, timedelta
-from repositories import UserRepository
-from models import db, Post
+from backend.app.repositories import UserRepository
+from backend.app.models import Post
+from backend.app.db import SessionLocal
+
 
 bp = Blueprint("main", __name__)
 
-@bp.route('/health', methods=['GET'])
-def health_check():
-    return jsonify({"status": "up"}), 200
+# @bp.route('/health', methods=['GET'])
+# def health_check():
+#     return jsonify({"status": "up"}), 200
 
 @bp.route("/signUp")
 def signUp():
@@ -54,7 +56,7 @@ def login_post():
 
     return jsonify({"error": "Could not log you in, check your credentials"}), 401
 
-@posts_bp.route("/posts", methods=["POST"])
+@bp.route("/posts", methods=["POST"])
 @jwt_required()
 def create_post():
 
@@ -64,24 +66,20 @@ def create_post():
     category = data.get("category")
     post_text = data.get("post_text")
 
-    # Validate input
     if not category or not post_text:
         return jsonify({"error": "Category and post_text are required"}), 400
 
-    # Set expiration (3 days)
     expires = datetime.now(timezone.utc) + timedelta(days=3)
 
-    new_post = Post(
+    # Use repository instead of direct db access
+    new_post = UserRepository.create_post(
         category=category.strip(),
         post_text=post_text.strip(),
-        user_id=current_user_id,
-        expires_at=expires
-        # created_at auto-handled
-        # status auto = "open"
+        created_at=datetime.now(timezone.utc),
+        expires_at=expires,
+        status="open",
+        user_id=int(current_user_id)
     )
-
-    db.session.add(new_post)
-    db.session.commit()
 
     return jsonify({
         "id": new_post.id,
@@ -92,6 +90,41 @@ def create_post():
         "expires_at": new_post.expires_at.isoformat(),
         "user_id": new_post.user_id
     }), 201
+
+@bp.route("/posts", methods=["GET"])
+def get_posts():
+
+    session = SessionLocal()
+
+    category = request.args.get("category")
+    now = datetime.now(timezone.utc)
+
+    query = session.query(Post).filter(
+        Post.status == "open",
+        Post.expires_at > now
+    )
+
+    if category:
+        query = query.filter(Post.category == category)
+
+    posts = query.order_by(Post.created_at.desc()).all()
+
+    result = []
+    for post in posts:
+        result.append({
+            "id": post.id,
+            "category": post.category,
+            "post_text": post.post_text,
+            "post_desc": getattr(post, "post_desc", None),
+            "created_at": post.created_at.isoformat(),
+            "expires_at": post.expires_at.isoformat(),
+            "status": post.status,
+            "user_name": post.user.name
+        })
+
+    session.close()
+
+    return jsonify(result)
 
 @bp.route("/logout", methods = ["POST"])
 def logout():

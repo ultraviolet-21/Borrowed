@@ -1,12 +1,12 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tabs, Tab } from "@mui/material";
+import { Roboto } from 'next/font/google';
+const roboto = Roboto({ subsets: ['latin'] });
 
 export default function PageTabs() {
   const pathname = usePathname();
-
   const navItems = [
     { label: "Home", path: "/home" },
     { label: "Feed", path: "/feed" },
@@ -15,17 +15,25 @@ export default function PageTabs() {
     { label: "Profile", path: "/profile" },
   ];
 
-  // Find which tab should be active
   const activeTab =
-  navItems.find((item) =>
-    item.path === '/' ? pathname === '/' : pathname.startsWith(item.path)
-  )?.path || false;
+    navItems.find((item) =>
+      item.path === '/' ? pathname === '/' : pathname.startsWith(item.path)
+    )?.path || false;
 
   return (
     <Tabs
       value={activeTab}
-      indicatorColor="primary"
       textColor="primary"
+      indicatorColor="primary"
+      sx={{
+        '& .MuiTabs-indicator': {
+          height: '2px',
+          borderRadius: '2px',
+          transform: 'scaleX(0.35)',
+          transformOrigin: 'center',
+          transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+        },
+      }}
     >
       {navItems.map((item) => (
         <Tab
@@ -34,6 +42,14 @@ export default function PageTabs() {
           value={item.path}
           component={Link}
           href={item.path}
+          disableRipple
+          sx={{
+            fontFamily: roboto.style.fontFamily,
+            fontSize: 16,
+            textTransform: 'none',
+            '&:hover': { backgroundColor: 'transparent', color: 'inherit' },
+            '&:focus': { backgroundColor: 'transparent' },
+          }}
         />
       ))}
     </Tabs>
