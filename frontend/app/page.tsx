@@ -50,16 +50,10 @@ export default function LoginPage() {
         >
           Log In
         </Button>
-        <Divider sx={{ width: '100%' }}>or</Divider>
-        <Button fullWidth variant="outlined" size="large" startIcon={<GoogleIcon />} sx={{ borderRadius: 2 }}>
-          Continue with Google
+        <Divider sx={{ width: '100%', fontFamily: inter.style.fontFamily }}>or</Divider>
+        <Button fullWidth variant="outlined" size="large" sx={{ borderRadius: 2 }}>
+          Create New Account
         </Button>
-        <Typography variant="body2" color="text.secondary">
-          Don't have an account?{' '}
-          <Link href="/signup" style={{ color: 'inherit', fontWeight: 'bold' }}>
-            Sign up
-          </Link>
-        </Typography>
       </Box>
 
       {/* Bottom left illustration */}
