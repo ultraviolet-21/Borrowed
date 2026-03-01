@@ -230,7 +230,6 @@ export default function BottomNav() {
       >
         <BottomNavigation value={value} onChange={handleNavChange} sx={{ bgcolor: '#ffffff', borderRadius: '999px', height: 64 }}>
           <BottomNavigationAction label="Filter" value="filter" icon={<FilterListIcon />} />
-          <BottomNavigationAction label="Sort By" value="sort" icon={<SortIcon />} />
           <BottomNavigationAction label="Post" value="post" icon={<AddCircleIcon />} />
           <BottomNavigationAction label="Search" value="search" icon={<SearchIcon />} />
           <BottomNavigationAction label="Notifications" value="notifications" icon={<NotificationsIcon />} />
