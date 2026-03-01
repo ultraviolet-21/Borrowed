@@ -39,8 +39,30 @@ export default function BottomNav() {
 
   return (
     <>
-      <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, bgcolor: '#AEE4E8' }} elevation={3}>
-        <BottomNavigation value={value} onChange={handleNavChange} sx={{ bgcolor: '#AEE4E8' }}>
+      <Paper
+        sx={{
+          position: 'fixed',
+          bottom: 24,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'calc(100% - 32px)',
+          maxWidth: 480,
+          borderRadius: '999px',
+          bgcolor: '#AEE4E8',
+          overflow: 'hidden',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+        }}
+        elevation={3}
+      >
+        <BottomNavigation
+          value={value}
+          onChange={handleNavChange}
+          sx={{
+            bgcolor: '#ffffff',
+            borderRadius: '999px',
+            height: 64,
+          }}
+        >
           <BottomNavigationAction label="Filter" value="filter" icon={<FilterListIcon />} />
           <BottomNavigationAction label="Sort By" value="sort" icon={<SortIcon />} />
           <BottomNavigationAction label="Post" value="post" icon={<AddCircleIcon />} />
@@ -49,7 +71,6 @@ export default function BottomNav() {
         </BottomNavigation>
         <NotificationDrawer open={drawerOpen} onClose={handleDrawerClose} />
       </Paper>
-
       <Menu
         anchorEl={sortAnchor}
         open={Boolean(sortAnchor)}

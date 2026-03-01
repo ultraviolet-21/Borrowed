@@ -39,10 +39,10 @@ export default function SellPage() {
   const [openItem, setOpenItem] = useState<typeof mockItems[0] | null>(null);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflowY: 'auto' }}>
       {/* Category chips */}
       <Box sx={{ p: 3, pb: 1 }}>
-        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: 'center'}}>
           {categories.map((cat) => (
             <Chip
               key={cat}
