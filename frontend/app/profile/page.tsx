@@ -15,7 +15,6 @@ import ListItemText from '@mui/material/ListItemText';
 const sidebarOptions = [
   'Edit Profile',
   'Change Password',
-  'Apps and Websites',
   'Email and SMS',
   'Push Notifications',
   'Manage Contacts',
@@ -31,6 +30,7 @@ export default function ProfilePage() {
   const [bio, setBio] = useState('');
   const [email, setEmail] = useState('jane@example.com');
   const [phone, setPhone] = useState('');
+  const [addy, setAdress] = useState('');
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -105,6 +105,10 @@ export default function ProfilePage() {
                 <TextField fullWidth size="small" value={username} onChange={(e) => setUsername(e.target.value)} />
               </Box>
               <Box>
+                <Typography variant="caption" color="text.secondary">Address</Typography>
+                <TextField fullWidth size="small" placeholder="Add address" value={addy} onChange={(e) => setAdress(e.target.value)} />
+              </Box>
+              <Box>
                 <Typography variant="caption" color="text.secondary">Bio</Typography>
                 <TextField fullWidth size="small" multiline rows={3} placeholder="Write a short bio..." value={bio} onChange={(e) => setBio(e.target.value)} />
               </Box>
@@ -123,6 +127,41 @@ export default function ProfilePage() {
           </>
         )}
       </Box>
+
+      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
+        {selected === "Email and SMS" && (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Email and SMS Preferences</Typography>
+            <Box>
+              <Typography variant="caption" color="text.secondary">Email Notifications</Typography>
+              <TextField fullWidth size="small" placeholder="Enter email address" value={emailNotifications} onChange={(e) => setEmailNotifications(e.target.value)} />
+            </Box>
+            <Box>
+              <Typography variant="caption" color="text.secondary">SMS Notifications</Typography>
+              <TextField fullWidth size="small" placeholder="Enter phone number" value={smsNotifications} onChange={(e) => setSmsNotifications(e.target.value)} />
+            </Box>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Update Preferences
+            </Button>
+          </Box>
+        )}
+      </Box>
+
+      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
+        {selected === "Push Notifications" && (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Push Notification Preferences</Typography>
+            <Box>
+              <Typography variant="caption" color="text.secondary">Allow Push Notifications</Typography>
+              <TextField fullWidth size="small" placeholder="Yes or No" value={pushNotifications} onChange={(e) => setPushNotifications(e.target.value)} />
+            </Box>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Update Preferences
+            </Button>
+          </Box>
+        )}
+      </Box>
+
     </Box>
   );
 }
