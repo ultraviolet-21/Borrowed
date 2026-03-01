@@ -34,6 +34,9 @@ export default function ProfilePage() {
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [emailNotifications, setEmailNotifications] = useState('');
+  const [smsNotifications, setSmsNotifications] = useState('');
+  const [pushNotifications, setPushNotifications] = useState('');
 
   return (
     <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)', maxWidth: 900, mx: 'auto' }}>
