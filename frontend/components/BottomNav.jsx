@@ -138,7 +138,6 @@ export default function BottomNav() {
         </BottomNavigation>
         <NotificationDrawer open={drawerOpen} onClose={handleDrawerClose} />
       </Paper>
-
       <Menu
         anchorEl={sortAnchor}
         open={Boolean(sortAnchor)}
