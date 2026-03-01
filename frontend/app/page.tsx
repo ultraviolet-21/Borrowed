@@ -7,12 +7,15 @@ import Divider from '@mui/material/Divider';
 import GoogleIcon from '@mui/icons-material/Google';
 import Link from 'next/link';
 import Image from 'next/image';
+import { Cormorant_Garamond } from 'next/font/google';
 import { useRouter } from 'next/navigation';
 import { Inria_Serif, Inter } from 'next/font/google';
 
 const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 const inter = Inter({ subsets: ['latin']});
 
+
+const cormorantGaramond = Cormorant_Garamond({ subsets: ['latin'], weight: '600' });
 
 export default function LoginPage() {
   const router = useRouter();
