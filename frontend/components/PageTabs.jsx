@@ -9,7 +9,7 @@ export default function PageTabs() {
   const pathname = usePathname();
   const navItems = [
     { label: "Home", path: "/home" },
-    { label: "Feed", path: "/feed" },
+    { label: "Borrow", path: "/borrow" },
     { label: "Sell", path: "/sell" },
     { label: "Messages", path: "/messages" },
     { label: "Profile", path: "/profile" },
