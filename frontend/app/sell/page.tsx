@@ -18,12 +18,17 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 
+import { Inria_Serif, Inter } from 'next/font/google';
+
+const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
+const inter = Inter({ subsets: ['latin']});
+
 const categories = ['Clothes', 'Electronics', 'Toys', 'Furniture', 'Jewelry', 'Services'];
 
 const mockItems = [
   { id: 1, title: 'Black Leggings [S]', brand: 'Nike', material: 'Polyester', price: 20, tag: 'Clothes' },
-  { id: 2, title: 'White bucket hat', brand: 'H&M', material: 'Cotton', price: 10, tag: 'Clothes' },
-  { id: 3, title: 'White button down sweater [L]', brand: 'Zara', material: 'Wool blend', price: 35, tag: 'Clothes' },
+  { id: 2, title: 'White Bucket Hat', brand: 'H&M', material: 'Cotton', price: 10, tag: 'Clothes' },
+  { id: 3, title: 'White Button Down Sweater [L]', brand: 'Zara', material: 'Wool blend', price: 35, tag: 'Clothes' },
   { id: 4, title: 'Blue Denim Jacket [M]', brand: "Levi's", material: 'Denim', price: 50, tag: 'Clothes' },
   { id: 5, title: 'Running Shoes [8]', brand: 'Adidas', material: 'Mesh', price: 40, tag: 'Clothes' },
   { id: 6, title: 'Floral Dress [XS]', brand: 'Urban Outfitters', material: 'Chiffon', price: 25, tag: 'Clothes' },
@@ -71,15 +76,15 @@ export default function SellPage() {
               >
                 <CardMedia
                   component="img"
-                  height="160"
-                  image="/placeholder.png"
+                  height="240"
+                  image="https://placehold.co/600x400?text=Image+Placeholder"
                   alt={item.title}
                   sx={{ bgcolor: '#f0f0f0', objectFit: 'cover' }}
                 />
                 <CardContent>
-                  <Typography variant="subtitle1" fontWeight="bold">{item.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">Brand: {item.brand}</Typography>
-                  <Typography variant="body2" color="text.secondary">Material: {item.material}</Typography>
+                  <Typography variant="subtitle1" sx={{ fontFamily: inter.style.fontFamily, fontSize: 16, fontWeight: 600 }}>{item.title}</Typography>
+                  <Typography color="text.secondary"  sx={{ fontFamily: inter.style.fontFamily, fontSize: 16, fontWeight: 400 }}>Brand: {item.brand}</Typography>
+                  <Typography color="text.secondary" sx={{ fontFamily: inter.style.fontFamily, fontSize: 16, fontWeight: 400 }}>Material: {item.material}</Typography>
                 </CardContent>
               </Card>
             </Box>
