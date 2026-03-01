@@ -10,8 +10,8 @@ from flask import (
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import datetime, timezone, timedelta
-from repositories import UserRepository
-from models import db, Post
+from backend.app.repositories import UserRepository
+from backend.app.models import Post
 
 bp = Blueprint("main", __name__)
 
@@ -54,7 +54,7 @@ def login_post():
 
     return jsonify({"error": "Could not log you in, check your credentials"}), 401
 
-@posts_bp.route("/posts", methods=["POST"])
+@bp.route("/posts", methods=["POST"])
 @jwt_required()
 def create_post():
 
