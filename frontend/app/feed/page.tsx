@@ -34,18 +34,16 @@ export default function FeedPage() {
         const category =
           selected.length === 1 ? selected[0] : null;
 
-        const url = new URL('http://localhost:5000/posts');
+        const url = category
+          ? `http://localhost:5000/posts?category=${category}`
+          : `http://localhost:5000/posts`;
 
-        if (category) {
-          url.searchParams.append('category', category);
-        }
-
-        const res = await fetch(url.toString());
+        const res = await fetch(url);
         const data = await res.json();
 
         setPosts(data);
-      } catch (error) {
-        console.error('Error fetching posts:', error);
+      } catch (err) {
+        console.error('Error fetching posts:', err);
       } finally {
         setLoading(false);
       }
@@ -98,7 +96,7 @@ export default function FeedPage() {
         ))}
       </Box>
 
-      {/* Loading Indicator */}
+      {/* Loading */}
       {loading && (
         <Typography align="center">
           Loading posts...
@@ -115,62 +113,60 @@ export default function FeedPage() {
           maxHeight: 'calc(100vh - 160px)'
         }}
       >
-        {!loading &&
-          posts.map((post) => (
-            <Paper
-              key={post.id}
-              elevation={0}
+        {posts.map((post) => (
+          <Paper
+            key={post.id}
+            elevation={0}
+            sx={{
+              border: '1px solid #e0e0e0',
+              borderRadius: 2
+            }}
+          >
+            <ListItem
               sx={{
-                border: '1px solid #e0e0e0',
-                borderRadius: 2
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
               }}
             >
-              <ListItem
+              {/* LEFT SIDE (Post Content) */}
+              <Box>
+                <Typography variant="body1" fontWeight={600}>
+                  {post.post_text}
+                </Typography>
+
+                {/* <Typography variant="body2" color="text.secondary">
+                  Category: {post.category}
+                </Typography> */}
+
+                {post.post_desc && (
+                  <Typography variant="body2" color="text.secondary">
+                    {post.post_desc}
+                  </Typography>
+                )}
+              </Box>
+
+              {/* RIGHT SIDE (Name + Avatar) */}
+              <Box
                 sx={{
                   display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  gap: 1
                 }}
               >
-                {/* LEFT SIDE (Post Content) */}
-                <Box>
-                  <Typography variant="body1" fontWeight={600}>
-                    {post.post_text}
-                  </Typography>
+                <Typography variant="body2" fontWeight={500}>
+                  {post.user_name}
+                </Typography>
 
-                  <Typography variant="body2" color="text.secondary">
-                    Category: {post.category}
-                  </Typography>
-
-                  {post.post_desc && (
-                    <Typography variant="body2" color="text.secondary">
-                      {post.post_desc}
-                    </Typography>
-                  )}
-                </Box>
-
-                {/* RIGHT SIDE (Name + Avatar) */}
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 1
-                  }}
-                >
-                  <Typography variant="body2" fontWeight={500}>
-                    {post.user_name}
-                  </Typography>
-
-                  <Avatar sx={{ width: 40, height: 40 }}>
-                    {post.user_name?.[0]}
-                  </Avatar>
-                </Box>
-              </ListItem>
-            </Paper>
-          ))}
+                <Avatar sx={{ width: 40, height: 40 }}>
+                  {post.user_name?.[0]}
+                </Avatar>
+              </Box>
+            </ListItem>
+          </Paper>
+        ))}
       </List>
 
-      {/* Empty State */}
       {!loading && posts.length === 0 && (
         <Typography align="center" sx={{ mt: 3 }}>
           No posts found in this category.
