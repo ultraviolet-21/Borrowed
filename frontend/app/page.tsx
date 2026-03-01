@@ -5,14 +5,12 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import Link from 'next/link';
 import Image from 'next/image';
-import { Cormorant_Garamond, Inria_Serif, Inter } from 'next/font/google';
+import { Inria_Serif, Inter } from 'next/font/google';
 import { useRouter } from 'next/navigation';
 
 const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 const inter = Inter({ subsets: ['latin'] });
-const cormorantGaramond = Cormorant_Garamond({ subsets: ['latin'], weight: '600' });
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,17 +35,16 @@ export default function LoginPage() {
         bgcolor: 'white',
       }}>
         <style>{`
-          @keyframes pulse {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.15); opacity: 0.7; }
-            100% { transform: scale(1); opacity: 1; }
+          @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
           }
-          .pulse {
-            animation: pulse 0.8 ease-in-out infinite;
+          .bounce {
+            animation: bounce 0.8s ease-in-out infinite;
           }
         `}</style>
-        <div className="pulse">
-          <Image src="/borrowed login page.png" alt="loading" width={120} height={120} />
+        <div className="bounce">
+          <Image src="/logoideas.png" alt="loading" width={200} height={200} />
         </div>
         <Typography sx={{ fontFamily: inriaSerif.style.fontFamily, fontSize: 22, color: '#7DCDD3' }}>
           Loading...
