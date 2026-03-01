@@ -8,6 +8,7 @@ export default function PageTabs() {
   const pathname = usePathname();
 
   const navItems = [
+    { label: "Home", path: "/home" },
     { label: "Feed", path: "/feed" },
     { label: "Sell", path: "/sell" },
     { label: "Messages", path: "/messages" },
@@ -16,7 +17,9 @@ export default function PageTabs() {
 
   // Find which tab should be active
   const activeTab =
-    navItems.find((item) => pathname.startsWith(item.path))?.path || false;
+  navItems.find((item) =>
+    item.path === '/' ? pathname === '/' : pathname.startsWith(item.path)
+  )?.path || false;
 
   return (
     <Tabs

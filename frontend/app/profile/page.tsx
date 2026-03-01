@@ -1,7 +1,105 @@
+'use client';
+import { useState } from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Avatar from '@mui/material/Avatar';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import EditIcon from '@mui/icons-material/Edit';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+
+const sidebarOptions = [
+  'Edit Profile',
+  'Change Password',
+  'Apps and Websites',
+  'Email and SMS',
+  'Push Notifications',
+  'Manage Contacts',
+  'Privacy and Security',
+  'Login Activity',
+  'Emails from App',
+];
+
 export default function ProfilePage() {
+  const [selected, setSelected] = useState('Edit Profile');
+  const [name, setName] = useState('Jane Doe');
+  const [username, setUsername] = useState('janedoe');
+  const [bio, setBio] = useState('');
+  const [email, setEmail] = useState('jane@example.com');
+  const [phone, setPhone] = useState('');
+
   return (
-    <main>
-      <h1>Profile</h1>
-    </main>
+    <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)', maxWidth: 900, mx: 'auto' }}>
+      {/* Sidebar */}
+      <Box sx={{ width: 220, borderRight: '1px solid #e0e0e0', pt: 2 }}>
+        <List>
+          {sidebarOptions.map((option) => (
+            <ListItemButton
+              key={option}
+              selected={selected === option}
+              onClick={() => setSelected(option)}
+              sx={{ borderRadius: 1 }}
+            >
+              <ListItemText primary={option} primaryTypographyProps={{ fontSize: 14 }} />
+            </ListItemButton>
+          ))}
+        </List>
+        <Divider sx={{ my: 1 }} />
+        <Button color="error" size="small" sx={{ ml: 2 }}>
+          Temporarily Disable Account
+        </Button>
+      </Box>
+
+      {/* Main content */}
+      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
+        {/* Avatar */}
+        <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, gap: 3 }}>
+          <Box sx={{ position: 'relative' }}>
+            <Avatar sx={{ width: 70, height: 70 }} />
+            <IconButton
+              size="small"
+              sx={{ position: 'absolute', bottom: 0, right: -4, bgcolor: 'white', border: '1px solid #e0e0e0' }}
+            >
+              <EditIcon fontSize="small" />
+            </IconButton>
+          </Box>
+          <Box>
+            <Typography fontWeight="bold">{username}</Typography>
+            <Typography variant="body2" color="primary">Change Profile Photo</Typography>
+          </Box>
+        </Box>
+
+        {/* Form fields */}
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+          <Box>
+            <Typography variant="caption" color="text.secondary">Name</Typography>
+            <TextField fullWidth size="small" value={name} onChange={(e) => setName(e.target.value)} />
+          </Box>
+          <Box>
+            <Typography variant="caption" color="text.secondary">Username</Typography>
+            <TextField fullWidth size="small" value={username} onChange={(e) => setUsername(e.target.value)} />
+          </Box>
+          <Box>
+            <Typography variant="caption" color="text.secondary">Bio</Typography>
+            <TextField fullWidth size="small" multiline rows={3} placeholder="Write a short bio..." value={bio} onChange={(e) => setBio(e.target.value)} />
+          </Box>
+          <Box>
+            <Typography variant="caption" color="text.secondary">Email</Typography>
+            <TextField fullWidth size="small" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </Box>
+          <Box>
+            <Typography variant="caption" color="text.secondary">Phone Number</Typography>
+            <TextField fullWidth size="small" placeholder="Add a phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          </Box>
+          <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+            Save
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
 }

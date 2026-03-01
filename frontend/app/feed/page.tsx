@@ -7,8 +7,9 @@ import ListItem from '@mui/material/ListItem';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
+import DoneIcon from '@mui/icons-material/Done';
 
-const categories = ['Spices', 'Baking', 'Medicine', 'Beverages', 'Snacks', 'Label'];
+const categories = ['Spices', 'Baking', 'Medicine', 'Beverages', 'Snacks'];
 
 const mockItems = [
   { id: 1, item: '1 teaspoon of Nutmeg', time: '25m ago', user: 'Elianna', note: null },
@@ -29,11 +30,18 @@ export default function FeedPage() {
       <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3, pb: 1, justifyContent: 'center' }}>
         {categories.map((cat) => (
           <Chip
-            key={cat}
-            label={cat}
-            onClick={() => setSelected(prev => prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat])}
-            variant={selected.includes(cat) ? 'filled' : 'outlined'}
-            color={selected.includes(cat) ? 'primary' : 'default'}
+          key={cat}
+          label={cat}
+          onClick={() => setSelected(prev => prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat])}
+          icon={selected.includes(cat) ? <DoneIcon sx={{ color: 'white !important' }} /> : undefined}
+          sx={selected.includes(cat) ? {
+            backgroundColor: '#000000',
+            color: 'white',
+          } : {
+            border: 'none',
+            backgroundColor: '#f5f5f5',
+            color: '#000000',
+          }}
           />
         ))}
       </Box>
@@ -41,7 +49,7 @@ export default function FeedPage() {
       {/* Item list */}
       <List sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, overflowY: 'auto', maxHeight: 'calc(100vh - 160px)' }}>
         {mockItems.map((item) => (
-          <Paper key={item.id} elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 2 }}>
+          <Paper key={item.id} elevation={0} sx={{ border: '1px solid #7DCDD3', borderRadius: 2 }}>
             <ListItem sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <Box>
                 <Typography variant="body1" fontWeight={500}>

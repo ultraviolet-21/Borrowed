@@ -7,15 +7,18 @@ import Box from '@mui/material/Box';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageTabs from './PageTabs';
+import { Inria_Serif } from 'next/font/google';
+
+const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 
 export default function Navbar() {
   return (
-    <AppBar position="static" color="default" elevation={1}>
+    <AppBar position="static" elevation={1} sx={{ bgcolor: '#AEE4E8' }}>
       <Toolbar>
         
       <Box 
       component="a"
-      href="/feed"
+      href="/home"
       sx={{ p: 2 }}>
       <Image
         src="/logo.png"
@@ -27,12 +30,12 @@ export default function Navbar() {
 
       <Box
       component="a" // Render the Box as an anchor tag
-      href= "/feed"// Specify the destination URL
+      href= "/home"// Specify the destination URL
       rel="noopener noreferrer" // Recommended for security when using target="_blank"
       underline="none"
       sx={{
         display: 'block', // Ensures the box takes up a block of space
-        padding: 2,
+       
         textDecoration: 'none',
         color: 'black',
         border: '0px dashed grey',
@@ -41,7 +44,7 @@ export default function Navbar() {
         },
       }}
     >
-      <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+      <Typography variant="h6" sx={{ flexGrow: 1, fontFamily: inriaSerif.style.fontFamily, fontSize: 32, fontWeight: 'regular' }}>
           Borrowed
         </Typography>
       

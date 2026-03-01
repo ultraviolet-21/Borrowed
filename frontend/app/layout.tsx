@@ -1,19 +1,20 @@
 'use client';
-
+import { usePathname } from 'next/navigation';
 import Navbar from '../components/navbar';
-import BottomNav from '../components/BottomNav';
 import BottomNavWrapper from '../components/BottomNavWrapper';
-import TagGroup from '../components/TagGroup';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   return (
     <html lang="en">
-      <body>
-        <Navbar />
-        {children}
+      <body style={{ margin: 0 }}>
+        <div style={{ position: 'sticky', top: 0, zIndex: 1100 }}>
+          {pathname !== '/' && <Navbar />}
+        </div>
+        <div>
+          {children}
+        </div>
         <BottomNavWrapper />
-        <TagGroup />
-        <BottomNav />
       </body>
     </html>
   );
