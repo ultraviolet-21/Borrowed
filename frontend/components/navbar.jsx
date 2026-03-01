@@ -13,7 +13,9 @@ const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 
 export default function Navbar() {
   return (
-    <AppBar position="static" elevation={1} sx={{ bgcolor: '#AEE4E8' }}>
+    <AppBar position="static" elevation={0} sx={{ bgcolor: '#AEE4E8', opacity: '95%', backdropFilter: 'blur(50px)',
+      WebkitBackdropFilter: 'blur(50px)', // Safari support
+      borderBottom: 'none',}}>
       <Toolbar>
         
       <Box 
@@ -44,7 +46,7 @@ export default function Navbar() {
         },
       }}
     >
-      <Typography variant="h6" sx={{ flexGrow: 1, fontFamily: inriaSerif.style.fontFamily, fontSize: 32, fontWeight: 'regular' }}>
+      <Typography variant="h6" sx={{ flexGrow: 1, fontFamily: inriaSerif.style.fontFamily, fontSize: 32, fontWeight: 'bold' }}>
           Borrowed
         </Typography>
       
