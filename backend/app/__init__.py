@@ -1,36 +1,40 @@
-from flask import Flask
+# backend/app/__init__.py
+
 import os
+from flask import Flask
 from dotenv import load_dotenv
-from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
-from config import Config
 
-# Initialize extensions (without app yet)
-db = SQLAlchemy()
-jwt = JWTManager()
-cors = CORS()
-
+# Load environment variables
 load_dotenv()
 
+<<<<<<< HEAD
 
 
 def create_app(config_class=Config):
+=======
+jwt = JWTManager()
+
+def create_app():
+>>>>>>> 37931db (db and frontend work together)
     app = Flask(__name__)
 
-    # Load config from Config class
-    app.config.from_object(config_class)
-
-    # Load secret key from .env
+    # Basic config
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
     app.config["JWT_SECRET_KEY"] = os.getenv("SECRET_KEY")
 
-    # Initialize extensions with app
-    db.init_app(app)
-    jwt.init_app(app)
-    cors.init_app(app, origins=["http://localhost:3000"])
+    # Enable CORS for frontend
+    CORS(app, origins=["http://localhost:3000"])
 
+<<<<<<< HEAD
     # Register routes
+=======
+    # Initialize JWT
+    jwt.init_app(app)
+
+    # Register routes blueprint
+>>>>>>> 37931db (db and frontend work together)
     from backend.app.routes import bp
     app.register_blueprint(bp)
 

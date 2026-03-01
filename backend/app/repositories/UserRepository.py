@@ -1,5 +1,6 @@
 from backend.app.db import SessionLocal
-from backend.app.models import User
+from backend.app.models import User, Post
+
 from sqlalchemy import select, and_
 from typing import List, Optional
 import datetime
@@ -42,3 +43,29 @@ class UserRepository:
             session.commit()
             session.refresh(new_user)
             return new_user
+        
+    @staticmethod
+    def create_post(
+        category: str,
+        post_text: str,
+        created_at: datetime,
+        expires_at: datetime,
+        status: str,
+        user_id: int
+    ) -> Post:
+        """Create a post and return it."""
+        with SessionLocal() as session:
+            new_post = Post(
+                category=category,
+                post_text=post_text,
+                created_at=created_at,
+                expires_at=expires_at,
+                status=status,
+                user_id=user_id
+            )
+
+            session.add(new_post)
+            session.commit()
+            session.refresh(new_post)
+
+            return new_post

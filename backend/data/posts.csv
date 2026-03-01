@@ -1,0 +1,32 @@
+category,post_text,post_desc,created_at,expires_at,status,user_id
+Food,2 cups of milk,"Ran out this morning",2026-02-28 09:00:00,2026-03-01 09:00:00,open,1
+Food,Loaf of bread,"Need for sandwiches",2026-02-28 10:15:00,2026-03-02 10:15:00,open,2
+Food,Fresh eggs (6),"For breakfast meal prep",2026-02-28 11:30:00,2026-03-01 11:30:00,open,3
+
+Snacks,Granola bars,"For study sessions",2026-02-28 08:45:00,2026-03-03 08:45:00,open,4
+Snacks,Bag of chips,"Any flavor works",2026-02-28 12:00:00,2026-03-02 12:00:00,open,5
+Snacks,Greek yogurt,"Need one container",2026-02-28 14:00:00,2026-03-01 14:00:00,open,6
+
+Baking,1 cup of flour,"For cookies tonight",2026-02-28 09:20:00,2026-03-04 09:20:00,open,7
+Baking,Brown sugar,"Small amount needed",2026-02-28 11:00:00,2026-03-03 11:00:00,open,8
+Baking,Vanilla extract,"Just a teaspoon needed",2026-02-28 13:10:00,2026-03-02 13:10:00,open,9
+
+Furniture,Folding chair,"Need for extra guest",2026-02-28 10:30:00,2026-03-05 10:30:00,open,10
+Furniture,Small desk,"Temporary workspace setup",2026-02-28 08:00:00,2026-03-06 08:00:00,open,11
+Furniture,Side table,"For living room corner",2026-02-28 12:45:00,2026-03-04 12:45:00,open,12
+
+Outdoors,Electric lawn mower,"Yard maintenance this weekend",2026-02-28 09:50:00,2026-03-03 09:50:00,open,13
+Outdoors,Garden hose,"Watering plants",2026-02-28 11:15:00,2026-03-02 11:15:00,open,14
+Outdoors,Camping lantern,"Trip this Friday",2026-02-28 14:30:00,2026-03-01 14:30:00,open,15
+
+Services,Help moving couch,"Need 2 people for 30 mins",2026-02-28 10:00:00,2026-02-28 18:00:00,open,16
+Services,Car jump start,"Battery died overnight",2026-02-28 07:30:00,2026-02-28 12:30:00,open,17
+Services,Dog walking,"Out of town tomorrow",2026-02-28 13:00:00,2026-03-01 13:00:00,open,18
+
+Tools,Power drill,"For mounting shelves",2026-02-28 09:40:00,2026-03-02 09:40:00,open,19
+Tools,Hammer,"Need briefly for repair",2026-02-28 11:20:00,2026-03-01 11:20:00,open,20
+Tools,Step ladder,"Ceiling light replacement",2026-02-28 15:00:00,2026-03-04 15:00:00,open,21
+
+Misc,Duct tape,"Quick home fix",2026-02-28 12:05:00,2026-03-01 12:05:00,open,22
+Misc,AA batteries (2 pack),"For remote control",2026-02-28 10:10:00,2026-03-02 10:10:00,open,23
+Misc,Phone charger (USB-C),"Forgot mine at work",2026-02-28 16:00:00,2026-03-03 16:00:00,open,24
