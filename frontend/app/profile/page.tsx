@@ -123,6 +123,41 @@ export default function ProfilePage() {
           </>
         )}
       </Box>
+
+      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
+        {selected === "Email and SMS" && (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Email and SMS Preferences</Typography>
+            <Box>
+              <Typography variant="caption" color="text.secondary">Email Notifications</Typography>
+              <TextField fullWidth size="small" placeholder="Enter email address" value={emailNotifications} onChange={(e) => setEmailNotifications(e.target.value)} />
+            </Box>
+            <Box>
+              <Typography variant="caption" color="text.secondary">SMS Notifications</Typography>
+              <TextField fullWidth size="small" placeholder="Enter phone number" value={smsNotifications} onChange={(e) => setSmsNotifications(e.target.value)} />
+            </Box>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Update Preferences
+            </Button>
+          </Box>
+        )}
+      </Box>
+
+      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
+        {selected === "Push Notifications" && (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Push Notification Preferences</Typography>
+            <Box>
+              <Typography variant="caption" color="text.secondary">Allow Push Notifications</Typography>
+              <TextField fullWidth size="small" placeholder="Yes or No" value={pushNotifications} onChange={(e) => setPushNotifications(e.target.value)} />
+            </Box>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Update Preferences
+            </Button>
+          </Box>
+        )}
+      </Box>
+
     </Box>
   );
 }
