@@ -9,6 +9,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Cormorant_Garamond } from 'next/font/google';
 import { useRouter } from 'next/navigation';
+import { Inria_Serif, Inter } from 'next/font/google';
+
+const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
+const inter = Inter({ subsets: ['latin']});
 
 const cormorantGaramond = Cormorant_Garamond({ subsets: ['latin'], weight: '600' });
 
@@ -29,10 +33,10 @@ export default function LoginPage() {
         mx: 'auto',
       }}>
         <Image src="/borrowed login page.png" alt="Borrowed logo" width={150} height={150} />
-        <Typography variant="h4" fontWeight="bold" className={cormorantGaramond.className}>
+        <Typography variant="h4" fontWeight="bold" sx={{ mb:2, fontFamily: inriaSerif.style.fontFamily, fontSize: 48, fontWeight: 600 }}>
           Borrowed
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        <Typography color="text.secondary" sx={{ mb:2, fontFamily: inriaSerif.style.fontFamily, fontSize: 20, fontWeight: 400 }}>
           Borrow and share with your community
         </Typography>
         <TextField fullWidth label="Email or Username" variant="outlined" size="small" />
@@ -46,16 +50,10 @@ export default function LoginPage() {
         >
           Log In
         </Button>
-        <Divider sx={{ width: '100%' }}>or</Divider>
-        <Button fullWidth variant="outlined" size="large" startIcon={<GoogleIcon />} sx={{ borderRadius: 2 }}>
-          Continue with Google
+        <Divider sx={{ width: '100%', fontFamily: inter.style.fontFamily }}>or</Divider>
+        <Button fullWidth variant="outlined" size="large" sx={{ borderRadius: 2 }}>
+          Create New Account
         </Button>
-        <Typography variant="body2" color="text.secondary">
-          Don't have an account?{' '}
-          <Link href="/signup" style={{ color: 'inherit', fontWeight: 'bold' }}>
-            Sign up
-          </Link>
-        </Typography>
       </Box>
 
       {/* Bottom left illustration */}
