@@ -1,5 +1,4 @@
 'use client';
-
 import { useState } from 'react';
 import Paper from '@mui/material/Paper';
 import BottomNavigation from '@mui/material/BottomNavigation';
@@ -10,14 +9,20 @@ import AddCircleIcon from '@mui/icons-material/AddCircle';
 import SearchIcon from '@mui/icons-material/Search';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import NotificationDrawer from '../components/NotificationDrawer';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 
 export default function BottomNav() {
   const [value, setValue] = useState('search');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sortAnchor, setSortAnchor] = useState(null);
 
   const handleNavChange = (event, newValue) => {
     if (newValue === 'notifications') {
       setDrawerOpen(true);
+    }
+    if (newValue === 'sort') {
+      setSortAnchor(event.currentTarget);
     }
     setValue(newValue);
   };
@@ -27,10 +32,15 @@ export default function BottomNav() {
     setValue('');
   };
 
+  const handleSortClose = () => {
+    setSortAnchor(null);
+    setValue('');
+  };
+
   return (
     <>
-      <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }} elevation={3}>
-        <BottomNavigation value={value} onChange={handleNavChange}>
+      <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, bgcolor: '#AEE4E8' }} elevation={3}>
+        <BottomNavigation value={value} onChange={handleNavChange} sx={{ bgcolor: '#AEE4E8' }}>
           <BottomNavigationAction label="Filter" value="filter" icon={<FilterListIcon />} />
           <BottomNavigationAction label="Sort By" value="sort" icon={<SortIcon />} />
           <BottomNavigationAction label="Post" value="post" icon={<AddCircleIcon />} />
@@ -39,6 +49,18 @@ export default function BottomNav() {
         </BottomNavigation>
         <NotificationDrawer open={drawerOpen} onClose={handleDrawerClose} />
       </Paper>
+
+      <Menu
+        anchorEl={sortAnchor}
+        open={Boolean(sortAnchor)}
+        onClose={handleSortClose}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        transformOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <MenuItem onClick={handleSortClose}>Date (most recent)</MenuItem>
+        <MenuItem onClick={handleSortClose}>Category</MenuItem>
+        <MenuItem onClick={handleSortClose}>User</MenuItem>
+      </Menu>
     </>
   );
 }

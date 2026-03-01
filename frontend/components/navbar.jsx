@@ -13,7 +13,7 @@ const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 
 export default function Navbar() {
   return (
-    <AppBar position="static" color="default" elevation={1}>
+    <AppBar position="static" elevation={1} sx={{ bgcolor: '#AEE4E8' }}>
       <Toolbar>
         
       <Box 
