@@ -49,7 +49,7 @@ export default function FeedPage() {
       {/* Item list */}
       <List sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, overflowY: 'auto', maxHeight: 'calc(100vh - 160px)' }}>
         {mockItems.map((item) => (
-          <Paper key={item.id} elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 2 }}>
+          <Paper key={item.id} elevation={0} sx={{ border: '1px solid #7DCDD3', borderRadius: 2 }}>
             <ListItem sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <Box>
                 <Typography variant="body1" fontWeight={500}>
