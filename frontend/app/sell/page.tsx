@@ -33,7 +33,7 @@ export default function SellPage() {
     const fetchPosts = async () => {
       try {
         setLoading(true);
-        // Change '127.0.0.1' to 'localhost' if your setup requires it
+        // Ensure your Flask backend is running on port 5000
         const response = await fetch('http://127.0.0.1:5000/sell');
         if (!response.ok) throw new Error('Failed to fetch');
         const data = await response.json();
@@ -52,35 +52,54 @@ export default function SellPage() {
     : posts;
 
   return (
-    <Box sx={{ p: 4, bgcolor: '#fff', minHeight: '100vh' }}>
-      {/* Category Selection */}
+    <Box sx={{ p: 4, bgcolor: '#fff', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      
+      {/* 1. Category Selection Filter */}
       <Box sx={{ mb: 4, display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
-        {CATEGORIES.map((cat) => (
-          <Chip
-            key={cat}
-            label={cat}
-            onClick={() => setSelected(prev => 
-                prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]
-            )}
-            icon={selected.includes(cat) ? <DoneIcon /> : undefined}
-            sx={{
-              bgcolor: selected.includes(cat) ? 'black' : '#f0f0f0',
-              color: selected.includes(cat) ? 'white' : 'black',
-              '&:hover': { bgcolor: selected.includes(cat) ? '#333' : '#e0e0e0' }
-            }}
-          />
-        ))}
+        {CATEGORIES.map((cat) => {
+          const isSelected = selected.includes(cat);
+          return (
+            <Chip
+              key={cat}
+              label={cat}
+              onClick={() => setSelected(prev => 
+                isSelected ? prev.filter(c => c !== cat) : [...prev, cat]
+              )}
+              icon={isSelected ? <DoneIcon sx={{ color: 'inherit !important' }} /> : undefined}
+              sx={{
+                transition: '0.2s',
+                bgcolor: isSelected ? 'black' : '#f0f0f0',
+                color: isSelected ? 'white' : 'black',
+                '&:hover': { bgcolor: isSelected ? '#333' : '#e0e0e0' }
+              }}
+            />
+          );
+        })}
       </Box>
 
+      {/* 2. Main Content Area */}
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', py: 10 }}><CircularProgress /></Box>
+        <Box sx={{ display: 'flex', justifyContent: 'center', py: 10 }}>
+          <CircularProgress color="inherit" />
+        </Box>
+      ) : filteredPosts.length === 0 ? (
+        <Box sx={{ textAlign: 'center', mt: 5 }}>
+          <Typography color="text.secondary">No items found.</Typography>
+        </Box>
       ) : (
         <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 3 }}>
           {filteredPosts.map((post) => (
             <Fade in key={post.id}>
               <Card 
                 onClick={() => setOpenItem(post)}
-                sx={{ cursor: 'pointer', borderRadius: 3, border: '1px solid #eee', boxShadow: 'none', '&:hover': { boxShadow: '0 8px 24px rgba(0,0,0,0.1)' } }}
+                sx={{ 
+                  cursor: 'pointer', 
+                  borderRadius: 3, 
+                  border: '1px solid #eee', 
+                  boxShadow: 'none', 
+                  transition: '0.2s',
+                  '&:hover': { boxShadow: '0 8px 24px rgba(0,0,0,0.1)', transform: 'translateY(-2px)' } 
+                }}
               >
                 <CardMedia
                   component="img"
@@ -89,8 +108,12 @@ export default function SellPage() {
                   alt={post.post_text}
                 />
                 <CardContent>
-                  <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1rem' }}>{post.post_text}</Typography>
-                  <Typography variant="body2" color="text.secondary">{post.brand} • {post.condition}</Typography>
+                  <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1rem', fontFamily: inter.style.fontFamily }}>
+                    {post.post_text}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {post.brand} • {post.condition}
+                  </Typography>
                 </CardContent>
               </Card>
             </Fade>
@@ -98,35 +121,46 @@ export default function SellPage() {
         </Box>
       )}
 
-      {/* Item Modal */}
+      {/* 3. Detailed Item Modal */}
       <Modal open={!!openItem} onClose={() => setOpenItem(null)}>
         <Box sx={{
           position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: { xs: '90%', md: 600 }, bgcolor: 'white', borderRadius: 4, p: 4, outline: 'none'
+          width: { xs: '90%', md: 700 }, bgcolor: 'white', borderRadius: 4, p: 4, outline: 'none',
+          boxShadow: 24
         }}>
           {openItem && (
-            <Box sx={{ display: 'flex', gap: 3, flexDirection: { xs: 'column', md: 'row' } }}>
+            <Box sx={{ display: 'flex', gap: 4, flexDirection: { xs: 'column', md: 'row' } }}>
               <Box sx={{ flex: 1 }}>
                  <img 
                     src={`https://placehold.co/400x400?text=${openItem.category}`} 
-                    style={{ width: '100%', borderRadius: '12px' }} 
+                    style={{ width: '100%', borderRadius: '16px', objectFit: 'cover' }} 
                     alt="Placeholder"
                  />
               </Box>
               <Box sx={{ flex: 1.2 }}>
-                <Typography variant="overline" color="primary" sx={{ fontWeight: 700 }}>{openItem.category}</Typography>
-                <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>{openItem.post_text}</Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{openItem.post_desc}</Typography>
+                <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: 1 }}>
+                  {openItem.category}
+                </Typography>
+                <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, fontFamily: inter.style.fontFamily }}>
+                  {openItem.post_text}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6 }}>
+                  {openItem.post_desc}
+                </Typography>
                 
-                <Box sx={{ bgcolor: '#f9f9f9', p: 2, borderRadius: 2, mb: 3 }}>
-                   <Typography variant="body2"><strong>Brand:</strong> {openItem.brand}</Typography>
-                   <Typography variant="body2"><strong>Material:</strong> {openItem.material}</Typography>
-                   <Typography variant="body2"><strong>Condition:</strong> {openItem.condition}</Typography>
+                <Box sx={{ bgcolor: '#f9f9f9', p: 2, borderRadius: 2, mb: 4 }}>
+                   <Typography variant="body2" sx={{ mb: 0.5 }}><strong>Brand:</strong> {openItem.brand || 'N/A'}</Typography>
+                   <Typography variant="body2" sx={{ mb: 0.5 }}><strong>Material:</strong> {openItem.material || 'N/A'}</Typography>
+                   <Typography variant="body2" sx={{ mb: 0.5 }}><strong>Condition:</strong> {openItem.condition || 'N/A'}</Typography>
                    <Typography variant="body2"><strong>Posted by:</strong> {openItem.user_name}</Typography>
                 </Box>
 
-                <Button fullWidth variant="contained" sx={{ bgcolor: 'black', color: 'white', py: 1.5, borderRadius: 2 }}>
-                  Message Seller
+                <Button 
+                  fullWidth 
+                  variant="contained" 
+                  sx={{ bgcolor: 'black', color: 'white', py: 1.5, borderRadius: 2, fontWeight: 600, '&:hover': { bgcolor: '#333' } }}
+                >
+                  Message {openItem.user_name.split(' ')[0]}
                 </Button>
               </Box>
             </Box>
