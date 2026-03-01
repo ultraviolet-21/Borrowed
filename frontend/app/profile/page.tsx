@@ -31,6 +31,9 @@ export default function ProfilePage() {
   const [bio, setBio] = useState('');
   const [email, setEmail] = useState('jane@example.com');
   const [phone, setPhone] = useState('');
+  const [oldPassword, setOldPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   return (
     <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)', maxWidth: 900, mx: 'auto' }}>
@@ -56,49 +59,69 @@ export default function ProfilePage() {
 
       {/* Main content */}
       <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
-        {/* Avatar */}
-        <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, gap: 3 }}>
-          <Box sx={{ position: 'relative' }}>
-            <Avatar sx={{ width: 70, height: 70 }} />
-            <IconButton
-              size="small"
-              sx={{ position: 'absolute', bottom: 0, right: -4, bgcolor: 'white', border: '1px solid #e0e0e0' }}
-            >
-              <EditIcon fontSize="small" />
-            </IconButton>
+        {selected === 'Change Password' ? (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Change Password</Typography>
+            <Box>
+              <Typography variant="caption" color="text.secondary">Old Password</Typography>
+              <TextField fullWidth size="small" type="password" placeholder="Enter old password" value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} />
+            </Box>
+            <Box>
+              <Typography variant="caption" color="text.secondary">New Password</Typography>
+              <TextField fullWidth size="small" type="password" placeholder="Enter new password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+            </Box>
+            <Box>
+              <Typography variant="caption" color="text.secondary">Re-enter New Password</Typography>
+              <TextField fullWidth size="small" type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+            </Box>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Update Password
+            </Button>
           </Box>
-          <Box>
-            <Typography fontWeight="bold">{username}</Typography>
-            <Typography variant="body2" color="primary">Change Profile Photo</Typography>
-          </Box>
-        </Box>
+        ) : (
+          <>
+            {/* Avatar */}
+            <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, gap: 3 }}>
+              <Box sx={{ position: 'relative' }}>
+                <Avatar sx={{ width: 70, height: 70 }} />
+                <IconButton size="small" sx={{ position: 'absolute', bottom: 0, right: -4, bgcolor: 'white', border: '1px solid #e0e0e0' }}>
+                  <EditIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              <Box>
+                <Typography fontWeight="bold">{username}</Typography>
+                <Typography variant="body2" color="primary">Change Profile Photo</Typography>
+              </Box>
+            </Box>
 
-        {/* Form fields */}
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-          <Box>
-            <Typography variant="caption" color="text.secondary">Name</Typography>
-            <TextField fullWidth size="small" value={name} onChange={(e) => setName(e.target.value)} />
-          </Box>
-          <Box>
-            <Typography variant="caption" color="text.secondary">Username</Typography>
-            <TextField fullWidth size="small" value={username} onChange={(e) => setUsername(e.target.value)} />
-          </Box>
-          <Box>
-            <Typography variant="caption" color="text.secondary">Bio</Typography>
-            <TextField fullWidth size="small" multiline rows={3} placeholder="Write a short bio..." value={bio} onChange={(e) => setBio(e.target.value)} />
-          </Box>
-          <Box>
-            <Typography variant="caption" color="text.secondary">Email</Typography>
-            <TextField fullWidth size="small" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </Box>
-          <Box>
-            <Typography variant="caption" color="text.secondary">Phone Number</Typography>
-            <TextField fullWidth size="small" placeholder="Add a phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
-          </Box>
-          <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
-            Save
-          </Button>
-        </Box>
+            {/* Form fields */}
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+              <Box>
+                <Typography variant="caption" color="text.secondary">Name</Typography>
+                <TextField fullWidth size="small" value={name} onChange={(e) => setName(e.target.value)} />
+              </Box>
+              <Box>
+                <Typography variant="caption" color="text.secondary">Username</Typography>
+                <TextField fullWidth size="small" value={username} onChange={(e) => setUsername(e.target.value)} />
+              </Box>
+              <Box>
+                <Typography variant="caption" color="text.secondary">Bio</Typography>
+                <TextField fullWidth size="small" multiline rows={3} placeholder="Write a short bio..." value={bio} onChange={(e) => setBio(e.target.value)} />
+              </Box>
+              <Box>
+                <Typography variant="caption" color="text.secondary">Email</Typography>
+                <TextField fullWidth size="small" value={email} onChange={(e) => setEmail(e.target.value)} />
+              </Box>
+              <Box>
+                <Typography variant="caption" color="text.secondary">Phone Number</Typography>
+                <TextField fullWidth size="small" placeholder="Add a phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              </Box>
+              <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+                Save
+              </Button>
+            </Box>
+          </>
+        )}
       </Box>
     </Box>
   );
