@@ -146,8 +146,8 @@ export default function BottomNav() {
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
         transformOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
-        <MenuItem onClick={handleSortClose}>Date (most recent)</MenuItem>
-        <MenuItem onClick={handleSortClose}>Category</MenuItem>
+        <MenuItem onClick={handleSortClose}>Date (newest)</MenuItem>
+        <MenuItem onClick={handleSortClose}>Date (oldest)</MenuItem>
         <MenuItem onClick={handleSortClose}>User</MenuItem>
       </Menu>
     </>
