@@ -47,6 +47,8 @@ export default function PageTabs() {
             fontFamily: roboto.style.fontFamily,
             fontSize: 16,
             textTransform: 'none',
+            minWidth: 'unset',
+            padding: '1px 16px',
             '&:hover': { backgroundColor: 'transparent', color: 'inherit' },
             '&:focus': { backgroundColor: 'transparent' },
           }}
