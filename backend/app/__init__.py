@@ -13,6 +13,8 @@ cors = CORS()
 
 load_dotenv()
 
+
+
 def create_app(config_class=Config):
     app = Flask(__name__)
 
@@ -29,7 +31,7 @@ def create_app(config_class=Config):
     cors.init_app(app, origins=["http://localhost:3000"])
 
     # Register routes
-    from app.routes import bp
+    from backend.app.routes import bp
     app.register_blueprint(bp)
 
     return app

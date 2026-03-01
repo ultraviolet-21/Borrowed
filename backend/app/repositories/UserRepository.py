@@ -1,5 +1,5 @@
-from db import SessionLocal
-from models import User
+from backend.app.db import SessionLocal
+from backend.app.models import User
 from sqlalchemy import select, and_
 from typing import List, Optional
 import datetime
