@@ -14,12 +14,16 @@ import MenuItem from '@mui/material/MenuItem';
 import Fab from '@mui/material/Fab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
 
 export default function BottomNav() {
   const [value, setValue] = useState('search');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sortAnchor, setSortAnchor] = useState(null);
   const [postOpen, setPostOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleNavChange = (event, newValue) => {
     if (newValue === 'notifications') {
@@ -30,6 +34,11 @@ export default function BottomNav() {
     }
     if (newValue === 'post') {
       setPostOpen(prev => !prev);
+      setSearchOpen(false);
+    }
+    if (newValue === 'search') {
+      setSearchOpen(prev => !prev);
+      setPostOpen(false);
     }
     setValue(newValue);
   };
@@ -65,6 +74,38 @@ export default function BottomNav() {
         </Box>
       )}
 
+      {/* Floating search bar */}
+      {searchOpen && (
+        <Box sx={{
+          position: 'fixed',
+          bottom: 100,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'calc(100% - 64px)',
+          maxWidth: 440,
+          zIndex: 1200,
+        }}>
+          <Paper elevation={4} sx={{ borderRadius: '999px', px: 2, py: 0.5 }}>
+            <TextField
+              fullWidth
+              autoFocus
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              variant="standard"
+              InputProps={{
+                disableUnderline: true,
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon fontSize="small" />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Paper>
+        </Box>
+      )}
+
       <Paper
         sx={{
           position: 'fixed',
@@ -84,7 +125,7 @@ export default function BottomNav() {
           value={value}
           onChange={handleNavChange}
           sx={{
-            bgcolor: '#AEE4E8',
+            bgcolor: '#ffffff',
             borderRadius: '999px',
             height: 64,
           }}
