@@ -20,6 +20,7 @@ import ImageIcon from '@mui/icons-material/Image';
 import CodeIcon from '@mui/icons-material/Code';
 import MicIcon from '@mui/icons-material/Mic';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import MailIcon from '@mui/icons-material/Mail';
 
 const contacts = ['Elianna', 'Deryk', 'Janice', 'Rubie', 'Li'];
 
@@ -51,12 +52,12 @@ export default function MessagesPage() {
   };
 
   return (
-    <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)' }}>
+      <Box sx={{ display: 'flex', height: 'calc(100vh - 230px)', overflow: 'hidden' }}>
       {/* Sidebar */}
       <Box sx={{ width: 260, borderRight: '1px solid #e0e0e0', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 2 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <MenuIcon />
+            <MailIcon fontSize='medium' sx={{ p: 0.5, color: '#AEE4E8'}}/>
             <Typography variant="h6" fontWeight="bold">Messages</Typography>
           </Box>
           <IconButton><AddCircleOutlineIcon /></IconButton>
@@ -94,7 +95,8 @@ export default function MessagesPage() {
       </Box>
 
       {/* Chat area */}
-      <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', p: 2 }}>
+      
+      <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', px: 2, minHeight: 0 }}>
         <Typography variant="h6" sx={{ mb: 2 }}>{selected}</Typography>
         <Divider sx={{ mb: 2 }} />
 
@@ -125,8 +127,9 @@ export default function MessagesPage() {
           <TextField
             fullWidth
             multiline
-            placeholder="Message"
+            placeholder="Send a message"
             value={input}
+            minRows={4}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
             variant="standard"
