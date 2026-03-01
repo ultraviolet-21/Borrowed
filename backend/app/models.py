@@ -1,5 +1,4 @@
 # backend/app/models.py
-
 from datetime import datetime, timezone
 from typing import List
 
@@ -31,8 +30,18 @@ class Post(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
+    post_type: Mapped[str] = mapped_column(String, nullable=False)  # borrow or sell
     category: Mapped[str] = mapped_column(String, nullable=False)
-    post_text: Mapped[str] = mapped_column(String, nullable=False)
+
+    # Borrow-specific
+    post_text: Mapped[str] = mapped_column(String, nullable=True)
+
+    # Sell-specific
+    item_name: Mapped[str] = mapped_column(String, nullable=True)
+    brand: Mapped[str] = mapped_column(String, nullable=True)
+    material: Mapped[str] = mapped_column(String, nullable=True)
+    condition: Mapped[str] = mapped_column(String, nullable=True)
+
     post_desc: Mapped[str] = mapped_column(String)
 
     created_at: Mapped[datetime] = mapped_column(
@@ -58,8 +67,7 @@ class Post(Base):
     user: Mapped["User"] = relationship(
         back_populates="posts"
     )
-
-
+    
 class Conversation(Base):
     __tablename__ = "conversations"
 
