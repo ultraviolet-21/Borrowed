@@ -37,6 +37,7 @@ export default function ProfilePage() {
   const [emailNotifications, setEmailNotifications] = useState('');
   const [smsNotifications, setSmsNotifications] = useState('');
   const [pushNotifications, setPushNotifications] = useState('');
+  const [buttonColor, setButtonColor] = useState('#7DCDD3');
 
   return (
     <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)', maxWidth: 900, mx: 'auto' }}>
@@ -77,7 +78,7 @@ export default function ProfilePage() {
               <Typography variant="caption" color="text.secondary">Re-enter New Password</Typography>
               <TextField fullWidth size="small" type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
               Update Password
             </Button>
           </Box>
@@ -123,7 +124,7 @@ export default function ProfilePage() {
                 <Typography variant="caption" color="text.secondary">Phone Number</Typography>
                 <TextField fullWidth size="small" placeholder="Add a phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
               </Box>
-              <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
                 Save
               </Button>
             </Box>
@@ -143,7 +144,7 @@ export default function ProfilePage() {
               <Typography variant="caption" color="text.secondary">SMS Notifications</Typography>
               <TextField fullWidth size="small" placeholder="Enter phone number" value={smsNotifications} onChange={(e) => setSmsNotifications(e.target.value)} />
             </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
               Update Preferences
             </Button>
           </Box>
@@ -158,7 +159,7 @@ export default function ProfilePage() {
               <Typography variant="caption" color="text.secondary">Allow Push Notifications</Typography>
               <TextField fullWidth size="small" placeholder="Yes or No" value={pushNotifications} onChange={(e) => setPushNotifications(e.target.value)} />
             </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
               Update Preferences
             </Button>
           </Box>
