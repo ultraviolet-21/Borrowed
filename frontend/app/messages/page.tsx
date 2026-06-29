@@ -1,155 +1,209 @@
 'use client';
-import { useState } from 'react';
-import Box from '@mui/material/Box';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import ListItemButton from '@mui/material/ListItemButton';
-import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
-import Avatar from '@mui/material/Avatar';
-import Paper from '@mui/material/Paper';
-import Divider from '@mui/material/Divider';
-import InputAdornment from '@mui/material/InputAdornment';
-import SendIcon from '@mui/icons-material/Send';
-import SearchIcon from '@mui/icons-material/Search';
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-import MenuIcon from '@mui/icons-material/Menu';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
+import {
+  Box, List, ListItem, ListItemText, ListItemButton,
+  Typography, TextField, IconButton, Avatar, Paper,
+  Divider
+} from '@mui/material';
 import ImageIcon from '@mui/icons-material/Image';
-import CodeIcon from '@mui/icons-material/Code';
 import MicIcon from '@mui/icons-material/Mic';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import MailIcon from '@mui/icons-material/Mail';
 
-const contacts = ['Elianna', 'Deryk', 'Janice', 'Rubie', 'Li'];
-
-const mockMessages: Record<string, { id: number; text: string; sender: string }[]> = {
-  Elianna: [
-    { id: 1, text: 'Hey, is the nutmeg still available?', sender: 'them' },
-    { id: 2, text: 'Yes! Come grab it anytime.', sender: 'me' },
-  ],
-  Deryk: [
-    { id: 1, text: 'Do you have garlic?', sender: 'them' },
-  ],
-  Janice: [],
-  Rubie: [],
-  Li: [],
-};
-
 export default function MessagesPage() {
-  const [selected, setSelected] = useState('Elianna');
-  const [messages, setMessages] = useState(mockMessages);
+  const searchParams = useSearchParams();
+  const urlConvId = searchParams.get('convId'); 
+
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [conversations, setConversations] = useState<any[]>([]);
+  const [messages, setMessages] = useState<any[]>([]);
   const [input, setInput] = useState('');
 
-  const sendMessage = () => {
-    if (!input.trim()) return;
-    setMessages((prev) => ({
-      ...prev,
-      [selected]: [...prev[selected], { id: Date.now(), text: input, sender: 'me' }],
-    }));
-    setInput('');
+  // 1. Load the sidebar (all conversations)
+  useEffect(() => {
+    const fetchConvs = async () => {
+      try {
+        const res = await fetch('http://127.0.0.1:5000/conversations');
+        const data = await res.json();
+        setConversations(data);
+        
+        if (urlConvId) {
+          setSelectedId(parseInt(urlConvId));
+        } else if (data.length > 0 && !selectedId) {
+          setSelectedId(data[0].id);
+        }
+      } catch (err) {
+        console.error("Failed to fetch conversations", err);
+      }
+    };
+    fetchConvs();
+  }, [urlConvId]);
+
+  // 2. Load messages for the selected conversation
+  useEffect(() => {
+    if (selectedId) {
+      const fetchMessages = async () => {
+        try {
+          const res = await fetch(`http://127.0.0.1:5000/messages/${selectedId}`);
+          const data = await res.json();
+          setMessages(data);
+        } catch (err) {
+          console.error("Failed to fetch messages", err);
+        }
+      };
+      
+      fetchMessages();
+      const interval = setInterval(fetchMessages, 3000); // Polling for new messages
+      return () => clearInterval(interval);
+    }
+  }, [selectedId]);
+
+  // 3. Send message to Backend
+  const sendMessage = async () => {
+    if (!input.trim() || !selectedId) return;
+
+    try {
+      const res = await fetch(`http://127.0.0.1:5000/messages/${selectedId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: input }),
+      });
+
+      if (res.ok) {
+        setMessages((prev) => [...prev, { id: Date.now(), text: input, sender: 'me' }]);
+        setInput('');
+      }
+    } catch (err) {
+      console.error("Error sending message", err);
+    }
   };
 
+  const currentChat = conversations.find(c => c.id === selectedId);
+
   return (
-      <Box sx={{ display: 'flex', height: 'calc(100vh - 230px)', overflow: 'hidden' }}>
+    <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)', bgcolor: '#fff', overflow: 'hidden' }}>
+      
       {/* Sidebar */}
-      <Box sx={{ width: 260, borderRight: '1px solid #e0e0e0', display: 'flex', flexDirection: 'column' }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 2 }}>
+      <Box sx={{ width: 280, borderRight: '1px solid #e0e0e0', display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ p: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <MailIcon fontSize='medium' sx={{ p: 0.5, color: '#AEE4E8'}}/>
+            <MailIcon fontSize='small' sx={{ color: '#AEE4E8' }}/>
             <Typography variant="h6" fontWeight="bold">Messages</Typography>
           </Box>
-          <IconButton><AddCircleOutlineIcon /></IconButton>
+          <IconButton size="small"><AddCircleOutlineIcon /></IconButton>
         </Box>
-
-        <Box sx={{ px: 2, pb: 1 }}>
-          <TextField
-            fullWidth
-            size="small"
-            placeholder="Search"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
-            }}
-            sx={{ bgcolor: '#f5f5f5', borderRadius: 2 }}
-          />
-        </Box>
-
-        <Typography variant="caption" sx={{ px: 2, py: 1, color: 'text.secondary' }}>Chats</Typography>
-
-        <List>
-          {contacts.map((contact) => (
+        
+        <List sx={{ flexGrow: 1, overflowY: 'auto' }}>
+          {conversations.map((conv) => (
             <ListItemButton
-              key={contact}
-              selected={selected === contact}
-              onClick={() => setSelected(contact)}
+              key={conv.id}
+              selected={selectedId === conv.id}
+              onClick={() => setSelectedId(conv.id)}
+              sx={{ borderBottom: '1px solid #f5f5f5', py: 1.5 }}
             >
-              <ListItemText primary={contact} />
+              <Avatar sx={{ mr: 2, width: 40, height: 40, bgcolor: '#f0f0f0', color: 'black', fontSize: 14 }}>
+                {conv.other_user_name?.[0]}
+              </Avatar>
+              <ListItemText 
+                primary={<Typography fontWeight={selectedId === conv.id ? 700 : 500}>{conv.other_user_name}</Typography>} 
+                secondary={conv.post_title}
+                secondaryTypographyProps={{ noWrap: true, fontSize: 12 }}
+              />
             </ListItemButton>
           ))}
         </List>
       </Box>
 
-      {/* Chat area */}
-      
-      <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', px: 2, minHeight: 0 }}>
-        <Typography variant="h6" sx={{ mb: 2 }}>{selected}</Typography>
-        <Divider sx={{ mb: 2 }} />
-
-        <List sx={{ flexGrow: 1, overflowY: 'auto', mb: 2 }}>
-          {messages[selected].map((msg) => (
-            <ListItem
-              key={msg.id}
-              sx={{ justifyContent: msg.sender === 'me' ? 'flex-end' : 'flex-start' }}
-            >
-              {msg.sender === 'them' && <Avatar sx={{ mr: 1, width: 32, height: 32 }} />}
-              <Paper
-                sx={{
-                  p: 1.5,
-                  maxWidth: '70%',
-                  bgcolor: msg.sender === 'me' ? 'primary.main' : 'grey.200',
-                  color: msg.sender === 'me' ? 'white' : 'black',
-                  borderRadius: 2,
-                }}
-              >
-                <Typography variant="body2">{msg.text}</Typography>
-              </Paper>
-            </ListItem>
-          ))}
-        </List>
-
-        {/* Message input */}
-        <Paper elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 3, p: 1.5 }}>
-          <TextField
-            fullWidth
-            multiline
-            placeholder="Send a message"
-            value={input}
-            minRows={4}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
-            variant="standard"
-            InputProps={{ disableUnderline: true }}
-          />
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 1 }}>
-            <Box sx={{ display: 'flex', gap: 1 }}>
-              <IconButton size="small"><ImageIcon /></IconButton>
-              <IconButton size="small"><CodeIcon /></IconButton>
-              <IconButton size="small"><MicIcon /></IconButton>
+      {/* Chat Area */}
+      <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        {selectedId ? (
+          <>
+            {/* Chat Header */}
+            <Box sx={{ p: 2, borderBottom: '1px solid #e0e0e0' }}>
+              <Typography variant="subtitle1" fontWeight="bold">
+                {currentChat?.other_user_name}
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Inquiring about: {currentChat?.post_title}
+              </Typography>
             </Box>
-            <IconButton
-              onClick={sendMessage}
-              sx={{ bgcolor: 'grey.800', color: 'white', '&:hover': { bgcolor: 'grey.900' } }}
-              size="small"
-            >
-              <ArrowUpwardIcon />
-            </IconButton>
+
+            {/* Message List */}
+            <Box sx={{ flexGrow: 1, overflowY: 'auto', p: 2, display: 'flex', flexDirection: 'column' }}>
+              {messages.map((msg) => (
+                <Box
+                  key={msg.id}
+                  sx={{
+                    display: 'flex',
+                    justifyContent: msg.sender === 'me' ? 'flex-end' : 'flex-start',
+                    mb: 2
+                  }}
+                >
+                  {msg.sender !== 'me' && <Avatar sx={{ mr: 1, width: 28, height: 28, mt: 0.5 }} />}
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      p: 1.5,
+                      maxWidth: '70%',
+                      bgcolor: msg.sender === 'me' ? 'black' : '#f0f0f0',
+                      color: msg.sender === 'me' ? 'white' : 'black',
+                      borderRadius: 2,
+                    }}
+                  >
+                    <Typography variant="body2">{msg.text}</Typography>
+                  </Paper>
+                </Box>
+              ))}
+            </Box>
+
+            {/* Input Footer */}
+            <Box sx={{ p: 2, borderTop: '1px solid #e0e0e0' }}>
+              <Paper elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 3, p: 1.5 }}>
+                <TextField
+                  fullWidth
+                  multiline
+                  maxRows={4}
+                  placeholder="Type a message..."
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      sendMessage();
+                    }
+                  }}
+                  variant="standard"
+                  InputProps={{ disableUnderline: true, sx: { px: 1 } }}
+                />
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1, alignItems: 'center' }}>
+                  <Box>
+                    <IconButton size="small"><ImageIcon fontSize="small" /></IconButton>
+                    <IconButton size="small"><MicIcon fontSize="small" /></IconButton>
+                  </Box>
+                  <IconButton 
+                    onClick={sendMessage}
+                    disabled={!input.trim()}
+                    sx={{ 
+                      bgcolor: 'black', 
+                      color: 'white', 
+                      '&:hover': { bgcolor: '#333' },
+                      '&.Mui-disabled': { bgcolor: '#f5f5f5', color: '#ccc' }
+                    }} 
+                    size="small"
+                  >
+                    <ArrowUpwardIcon fontSize="small" />
+                  </IconButton>
+                </Box>
+              </Paper>
+            </Box>
+          </>
+        ) : (
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexGrow: 1 }}>
+            <Typography color="text.secondary">Select a chat to start messaging</Typography>
           </Box>
-        </Paper>
+        )}
       </Box>
     </Box>
   );

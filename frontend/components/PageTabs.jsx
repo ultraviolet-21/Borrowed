@@ -22,19 +22,24 @@ export default function PageTabs() {
 
   return (
     <Tabs
-      value={activeTab}
-      textColor="primary"
-      indicatorColor="primary"
-      sx={{
-        '& .MuiTabs-indicator': {
-          height: '2px',
-          borderRadius: '2px',
-          transform: 'scaleX(0.35)',
-          transformOrigin: 'center',
-          transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-        },
-      }}
-    >
+  value={activeTab}
+  textColor="primary"
+  indicatorColor="primary"
+  sx={{
+    height: 90,
+    '& .MuiTabs-flexContainer': {
+      height: 90,
+    },
+    '& .MuiTabs-indicator': {
+      height: '2px',
+      borderRadius: '2px',
+      transform: 'scaleX(0.5)',
+      transformOrigin: 'center',
+      bottom: 0,           // pins indicator to very bottom of navbar
+      transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+    },
+  }}
+>
       {navItems.map((item) => (
         <Tab
           key={item.path}

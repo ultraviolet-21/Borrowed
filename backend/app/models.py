@@ -67,37 +67,26 @@ class Post(Base):
     user: Mapped["User"] = relationship(
         back_populates="posts"
     )
-    
+
 class Conversation(Base):
     __tablename__ = "conversations"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    post_id: Mapped[int] = mapped_column(ForeignKey("posts.id"), nullable=False)
+    borrower_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    lender_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
-    post_id: Mapped[int] = mapped_column(
-        ForeignKey("posts.id"),
-        nullable=False
-    )
-
-    borrower_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id"),
-        nullable=False
-    )
-
-    lender_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id"),
-        nullable=False
-    )
-
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc)
-    )
+    # --- ADD THESE THREE LINES ---
+    post: Mapped["Post"] = relationship()
+    borrower: Mapped["User"] = relationship(foreign_keys=[borrower_id])
+    lender: Mapped["User"] = relationship(foreign_keys=[lender_id])
+    # -----------------------------
 
     messages: Mapped[List["Message"]] = relationship(
         back_populates="conversation",
         cascade="all, delete-orphan"
     )
-
 
 class Message(Base):
     __tablename__ = "messages"

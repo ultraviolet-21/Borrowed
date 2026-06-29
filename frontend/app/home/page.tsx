@@ -36,7 +36,7 @@ const mockPosts = [
   },
 ];
 
-export default function Home() {
+export default function HomePage() {
   return (
     <Box sx={{ maxWidth: 600, mx: 'auto', p: 3, pb: 10 }}>
       <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>Feed</Typography>

@@ -8,10 +8,8 @@ import Box from '@mui/material/Box';
 import Check from '@mui/icons-material/Check';
 
 const sortLabels = {
-  newest: 'Date (newest)',
-  oldest: 'Date (oldest)',
-  category: 'Category',
-  user: 'User',
+  newest: 'Newest',
+  oldest: 'Oldest',
 };
 
 export default function SortMenu({ value, onChange }) {
@@ -37,7 +35,7 @@ export default function SortMenu({ value, onChange }) {
           '&:hover': { color: 'text.primary' },
         }}
       >
-        <SortIcon fontSize="small" />
+        <SortIcon fontSize="medium" />
         <Typography variant="body2">{sortLabels[value]}</Typography>
       </Box>
       <Menu

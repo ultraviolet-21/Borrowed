@@ -19,7 +19,7 @@ export default function LoginPage() {
   const handleLogin = () => {
     setLoading(true);
     setTimeout(() => {
-      router.push('/feed');
+      router.push('/home');
     }, 3000);
   };
 
@@ -55,6 +55,12 @@ export default function LoginPage() {
 
   return (
     <Box sx={{ position: 'relative', height: '100vh' }}>
+
+      {/* Butterfly top right */}
+      <Box sx={{ position: 'fixed', top: 40, right: 60, pointerEvents: 'none', zIndex: 10 }}>
+        <Image src="/butterfly.gif" alt="butterfly" width={120} height={120} unoptimized />
+      </Box>
+
       <Box sx={{
         display: 'flex',
         flexDirection: 'column',
@@ -66,7 +72,7 @@ export default function LoginPage() {
         maxWidth: 400,
         mx: 'auto',
       }}>
-        <Image src="/borrowed login page.png" alt="Borrowed logo" width={150} height={150} />
+        <Image src="/borrowed login page.png" alt="Borrowed logo" width={1920} height={1080} style={{ width: '50%', height: 'auto' }} />
         <Typography variant="h4" fontWeight="bold" sx={{ mb: 2, fontFamily: inriaSerif.style.fontFamily, fontSize: 48, fontWeight: 600 }}>
           Borrowed
         </Typography>
@@ -83,6 +89,8 @@ export default function LoginPage() {
           Create New Account
         </Button>
       </Box>
+
+      {/* Bottom left illustration */}
       <Box sx={{ position: 'fixed', bottom: 0, left: 40 }}>
         <Image src="/logoideas.png" alt="decoration" width={250} height={250} />
       </Box>

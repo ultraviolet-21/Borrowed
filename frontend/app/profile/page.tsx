@@ -11,16 +11,13 @@ import EditIcon from '@mui/icons-material/Edit';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
+import Switch from '@mui/material/Switch';
 
 const sidebarOptions = [
   'Edit Profile',
   'Change Password',
-  'Email and SMS',
-  'Push Notifications',
-  'Manage Contacts',
-  'Privacy and Security',
-  'Login Activity',
-  'Emails from App',
+  'Notifications',
+  'My Pantry',
 ];
 
 export default function ProfilePage() {
@@ -37,10 +34,24 @@ export default function ProfilePage() {
   const [emailNotifications, setEmailNotifications] = useState('');
   const [smsNotifications, setSmsNotifications] = useState('');
   const [pushNotifications, setPushNotifications] = useState('');
-  const [buttonColor, setButtonColor] = useState('#7DCDD3');
+  const [mentions, setMentions] = useState(true);
+  const [thread, setThread] = useState(true);
+  const [messages, setMessages] = useState(true);
+  const [matches, setMatches] = useState(false);
+  const [pantryItems, setPantryItems] = useState(['']);
+
+  const handlePantryChange = (index: number, value: string) => {
+    const updated = [...pantryItems];
+    updated[index] = value;
+    setPantryItems(updated);
+  };
+
+  const handleAddAnother = () => {
+    setPantryItems([...pantryItems, '']);
+  };
 
   return (
-    <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)', maxWidth: 900, mx: 'auto' }}>
+    <Box sx={{ display: 'flex', height: 'calc(100vh - 64px)' }}>
       {/* Sidebar */}
       <Box sx={{ width: 220, borderRight: '1px solid #e0e0e0', pt: 2 }}>
         <List>
@@ -57,12 +68,13 @@ export default function ProfilePage() {
         </List>
         <Divider sx={{ my: 1 }} />
         <Button color="error" size="small" sx={{ ml: 2 }}>
-          Temporarily Disable Account
+          Report an Issue
         </Button>
       </Box>
 
       {/* Main content */}
-      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
+      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto', display: 'flex', justifyContent: 'center' }}>
+        <Box sx={{ maxWidth: 500, width: '100%' }}>
         {selected === 'Change Password' ? (
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
             <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Change Password</Typography>
@@ -78,8 +90,60 @@ export default function ProfilePage() {
               <Typography variant="caption" color="text.secondary">Re-enter New Password</Typography>
               <TextField fullWidth size="small" type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
               Update Password
+            </Button>
+          </Box>
+        ) : selected === 'Notifications' ? (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Notifications</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Box>
+                <Typography variant="body2" fontWeight="bold">Mentions</Typography>
+                <Typography variant="caption" color="text.secondary">Be notified when mentioned in a post</Typography>
+              </Box>
+              <Switch checked={mentions} onChange={() => setMentions(!mentions)} />
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Box>
+                <Typography variant="body2" fontWeight="bold">Thread</Typography>
+                <Typography variant="caption" color="text.secondary">Get notified when a thread you are following has a new update</Typography>
+              </Box>
+              <Switch checked={thread} onChange={() => setThread(!thread)} />
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Box>
+                <Typography variant="body2" fontWeight="bold">Messages</Typography>
+                <Typography variant="caption" color="text.secondary">Be notified when you receive a new message</Typography>
+              </Box>
+              <Switch checked={messages} onChange={() => setMessages(!messages)} />
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Box>
+                <Typography variant="body2" fontWeight="bold">Matches</Typography>
+                <Typography variant="caption" color="text.secondary">Be notified when an item in your pantry matches a borrow request</Typography>
+              </Box>
+              <Switch checked={matches} onChange={() => setMatches(!matches)} />
+            </Box>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Save
+            </Button>
+          </Box>
+        ) : selected === 'My Pantry' ? (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>My Pantry</Typography>
+            <Typography variant="body2" color="text.secondary">What do you currently have?</Typography>
+            {pantryItems.map((item, index) => (
+              <Box key={index}>
+                <Typography variant="caption" color="text.secondary">Item {index + 1}</Typography>
+                <TextField fullWidth size="small" placeholder="e.g. Sugar, Eggs, Drill..." value={item} onChange={(e) => handlePantryChange(index, e.target.value)} />
+              </Box>
+            ))}
+            <Button variant="text" onClick={handleAddAnother} sx={{ alignSelf: 'flex-start', textTransform: 'none' }}>
+              + Add another
+            </Button>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
+              Save
             </Button>
           </Box>
         ) : (
@@ -124,33 +188,14 @@ export default function ProfilePage() {
                 <Typography variant="caption" color="text.secondary">Phone Number</Typography>
                 <TextField fullWidth size="small" placeholder="Add a phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
               </Box>
-              <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
+              <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
                 Save
               </Button>
             </Box>
           </>
         )}
+        </Box>
       </Box>
-
-      <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
-        {selected === "Email and SMS" && (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
-            <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>Email and SMS Preferences</Typography>
-            <Box>
-              <Typography variant="caption" color="text.secondary">Email Notifications</Typography>
-              <TextField fullWidth size="small" placeholder="Enter email address" value={emailNotifications} onChange={(e) => setEmailNotifications(e.target.value)} />
-            </Box>
-            <Box>
-              <Typography variant="caption" color="text.secondary">SMS Notifications</Typography>
-              <TextField fullWidth size="small" placeholder="Enter phone number" value={smsNotifications} onChange={(e) => setSmsNotifications(e.target.value)} />
-            </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
-              Update Preferences
-            </Button>
-          </Box>
-        )}
-      </Box>
-
       <Box sx={{ flexGrow: 1, p: 4, overflowY: 'auto' }}>
         {selected === "Push Notifications" && (
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 400 }}>
@@ -159,7 +204,7 @@ export default function ProfilePage() {
               <Typography variant="caption" color="text.secondary">Allow Push Notifications</Typography>
               <TextField fullWidth size="small" placeholder="Yes or No" value={pushNotifications} onChange={(e) => setPushNotifications(e.target.value)} />
             </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1, backgroundColor: buttonColor }}>
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
               Update Preferences
             </Button>
           </Box>
