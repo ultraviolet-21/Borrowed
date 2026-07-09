@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from typing import List
 
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
-from sqlalchemy import String, DateTime, ForeignKey
+from sqlalchemy import String, DateTime, Float, ForeignKey
 
 
 # 🔹 Single Base for entire project
@@ -41,6 +41,8 @@ class Post(Base):
     brand: Mapped[str] = mapped_column(String, nullable=True)
     material: Mapped[str] = mapped_column(String, nullable=True)
     condition: Mapped[str] = mapped_column(String, nullable=True)
+
+    price: Mapped[float] = mapped_column(Float, nullable=True, default=0.0)
 
     post_desc: Mapped[str] = mapped_column(String)
 

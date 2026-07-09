@@ -12,6 +12,9 @@ import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Switch from '@mui/material/Switch';
+import Alert from '@mui/material/Alert';
+
+const API_BASE = 'http://localhost:5000';
 
 const sidebarOptions = [
   'Edit Profile',
@@ -31,6 +34,9 @@ export default function ProfilePage() {
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [passwordSuccess, setPasswordSuccess] = useState('');
+  const [updatingPassword, setUpdatingPassword] = useState(false);
   const [emailNotifications, setEmailNotifications] = useState('');
   const [smsNotifications, setSmsNotifications] = useState('');
   const [pushNotifications, setPushNotifications] = useState('');
@@ -48,6 +54,43 @@ export default function ProfilePage() {
 
   const handleAddAnother = () => {
     setPantryItems([...pantryItems, '']);
+  };
+
+  const handleUpdatePassword = async () => {
+    setPasswordError('');
+    setPasswordSuccess('');
+
+    if (!oldPassword || !newPassword || !confirmPassword) {
+      setPasswordError('Please fill out all password fields.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordError('New passwords do not match.');
+      return;
+    }
+
+    setUpdatingPassword(true);
+    try {
+      const res = await fetch(`${API_BASE}/update_password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ old_password: oldPassword, new_password: newPassword }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setPasswordSuccess('Password updated successfully.');
+        setOldPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
+      } else {
+        setPasswordError(data.error || 'Failed to update password.');
+      }
+    } catch {
+      setPasswordError('Could not reach the server. Is the backend running?');
+    } finally {
+      setUpdatingPassword(false);
+    }
   };
 
   return (
@@ -90,8 +133,10 @@ export default function ProfilePage() {
               <Typography variant="caption" color="text.secondary">Re-enter New Password</Typography>
               <TextField fullWidth size="small" type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             </Box>
-            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }}>
-              Update Password
+            {passwordError && <Alert severity="error">{passwordError}</Alert>}
+            {passwordSuccess && <Alert severity="success">{passwordSuccess}</Alert>}
+            <Button variant="contained" sx={{ borderRadius: 2, mt: 1 }} onClick={handleUpdatePassword} disabled={updatingPassword}>
+              {updatingPassword ? 'Updating...' : 'Update Password'}
             </Button>
           </Box>
         ) : selected === 'Notifications' ? (

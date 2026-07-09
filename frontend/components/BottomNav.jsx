@@ -53,7 +53,7 @@ export default function BottomNav() {
   // Borrow state
   const [borrowModalOpen, setBorrowModalOpen] = useState(false);
   const [borrowTitle, setBorrowTitle] = useState('');
-  const [borrowCategory, setBorrowCategory] = useState('Food');
+  const [borrowCategory, setBorrowCategory] = useState('Snacks');
   const [borrowComment, setBorrowComment] = useState('');
 
   const handleNavChange = (event, newValue) => {
@@ -215,7 +215,17 @@ export default function BottomNav() {
           </Box>
           <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
             <Button variant="outlined" onClick={() => setSellModalOpen(false)}>Cancel</Button>
-            <Button variant="contained" sx={{ bgcolor: 'black' }} onClick={() => setSellModalOpen(false)}>Post</Button>
+            <Button variant="contained" sx={{ bgcolor: 'black' }} onClick={async () => {
+              await fetch('http://localhost:5000/sell', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ item_name: itemName, brand, price, description, category: itemCategory }),
+              });
+              setSellModalOpen(false);
+              setItemName(''); setBrand(''); setPrice(''); setDescription(''); setItemCategory('Clothes');
+              window.location.href = '/sell';
+            }}>Post</Button>
           </Box>
         </Box>
       </Modal>
@@ -236,19 +246,32 @@ export default function BottomNav() {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
             <Typography variant="body2">Category:</Typography>
             <Select size="small" value={borrowCategory} onChange={(e) => setBorrowCategory(e.target.value)}>
+              <MenuItem value="Snacks">Snacks</MenuItem>
               <MenuItem value="Food">Food</MenuItem>
+              <MenuItem value="Baking">Baking</MenuItem>
+              <MenuItem value="Furniture">Furniture</MenuItem>
+              <MenuItem value="Outdoors">Outdoors</MenuItem>
+              <MenuItem value="Services">Services</MenuItem>
+              <MenuItem value="Clothing">Clothing</MenuItem>
               <MenuItem value="Tools">Tools</MenuItem>
-              <MenuItem value="Clothes">Clothes</MenuItem>
-              <MenuItem value="Electronics">Electronics</MenuItem>
-              <MenuItem value="Medicine">Medicine</MenuItem>
-              <MenuItem value="Other">Other</MenuItem>
+              <MenuItem value="Misc">Misc</MenuItem>
             </Select>
           </Box>
           <TextField fullWidth placeholder="What do you need?" value={borrowTitle} onChange={(e) => setBorrowTitle(e.target.value)} variant="outlined" size="small" sx={{ mb: 1.5 }} />
           <TextField fullWidth multiline rows={3} placeholder="Optional comment..." value={borrowComment} onChange={(e) => setBorrowComment(e.target.value)} variant="outlined" sx={{ mb: 2 }} />
           <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
             <Button variant="outlined" onClick={() => setBorrowModalOpen(false)}>Cancel</Button>
-            <Button variant="contained" sx={{ bgcolor: 'black' }} onClick={() => setBorrowModalOpen(false)}>Post</Button>
+            <Button variant="contained" sx={{ bgcolor: 'black' }} onClick={async () => {
+              await fetch('http://localhost:5000/borrow', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ title: borrowTitle, category: borrowCategory, comment: borrowComment }),
+              });
+              setBorrowModalOpen(false);
+              setBorrowTitle(''); setBorrowCategory('Snacks'); setBorrowComment('');
+              window.location.href = '/borrow';
+            }}>Post</Button>
           </Box>
         </Box>
       </Modal>

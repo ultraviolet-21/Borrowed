@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tabs, Tab } from "@mui/material";
 import { Roboto } from 'next/font/google';
-const roboto = Roboto({ subsets: ['latin'] });
+const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'] });
 
 export default function PageTabs() {
   const pathname = usePathname();

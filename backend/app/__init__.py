@@ -19,8 +19,8 @@ def create_app():
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
     app.config["JWT_SECRET_KEY"] = os.getenv("SECRET_KEY")
 
-    # Enable CORS for frontend
-    CORS(app, origins=["http://localhost:3000"])
+    # Enable CORS for frontend (supports_credentials required for session cookies)
+    CORS(app, origins=["http://localhost:3000"], supports_credentials=True)
 
     # Initialize JWT
     jwt.init_app(app)

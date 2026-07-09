@@ -10,10 +10,9 @@ import DoneIcon from '@mui/icons-material/Done';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import { Inter } from 'next/font/google';
+import CloseIcon from '@mui/icons-material/Close';
 import SortMenu from '../../components/SortMenu'; // Ensure this path is correct
 
-const inter = Inter({ subsets: ['latin'] });
 const CATEGORIES = ['Clothes', 'Electronics', 'Toys', 'Furniture', 'Jewelry', 'Services'];
 
 export default function SellPage() {
@@ -25,6 +24,7 @@ export default function SellPage() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [openItem, setOpenItem] = useState<any | null>(null);
   const [sort, setSort] = useState('newest');
+  const [currentUserId, setCurrentUserId] = useState<number | null>(null);
 
   // Helper: Only returns true if data exists and isn't "N/A"
   const hasValue = (val: string) => val && val.trim().toUpperCase() !== 'N/A' && val.trim() !== '';
@@ -48,7 +48,7 @@ export default function SellPage() {
     const fetchPosts = async () => {
       try {
         setLoading(true);
-        const response = await fetch('http://127.0.0.1:5000/sell');
+        const response = await fetch('http://localhost:5000/sell');
         if (!response.ok) throw new Error('Failed to fetch');
         const data = await response.json();
         setPosts(data);
@@ -58,10 +58,32 @@ export default function SellPage() {
         setLoading(false);
       }
     };
+
+    const fetchCurrentUser = async () => {
+      try {
+        const res = await fetch('http://localhost:5000/me', { credentials: 'include' });
+        const data = await res.json();
+        setCurrentUserId(data.id);
+      } catch (err) {
+        console.error('Error fetching current user:', err);
+      }
+    };
+
     fetchPosts();
+    fetchCurrentUser();
   }, []);
 
-  // --- 2. MESSAGING LOGIC ---
+  // --- 2. DELETE LOGIC ---
+  const handleDelete = async (postId: number) => {
+    await fetch(`http://localhost:5000/posts/${postId}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    });
+    setPosts(prev => prev.filter(p => p.id !== postId));
+    setOpenItem(null);
+  };
+
+  // --- 3. MESSAGING LOGIC ---
   const handleMessageUser = async () => {
     if (!openItem) return;
     try {
@@ -196,13 +218,24 @@ export default function SellPage() {
                   ].filter(Boolean).join(' · ')}
                 </Typography>
 
-                <Button 
-                  fullWidth variant="contained" 
+                <Button
+                  fullWidth variant="contained"
                   onClick={handleMessageUser}
                   sx={{ bgcolor: 'black', color: 'white', borderRadius: 2, mb: 2, py: 1.5, '&:hover': { bgcolor: '#333' } }}
                 >
                   Message {openItem.user_name?.split(' ')[0] || 'Seller'}
                 </Button>
+
+                {currentUserId === openItem.user_id && (
+                  <Button
+                    fullWidth variant="outlined"
+                    onClick={() => handleDelete(openItem.id)}
+                    startIcon={<CloseIcon />}
+                    sx={{ borderColor: '#d32f2f', color: '#d32f2f', borderRadius: 2, mb: 2, '&:hover': { bgcolor: '#fdecea', borderColor: '#d32f2f' } }}
+                  >
+                    Delete Listing
+                  </Button>
+                )}
 
                 <Accordion defaultExpanded elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 2 }}>
                   <AccordionSummary expandIcon={<ExpandLessIcon />}><Typography fontWeight="bold">Details</Typography></AccordionSummary>

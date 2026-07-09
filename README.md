@@ -19,3 +19,10 @@ It’s a simple, community-centered platform that helps people within the same h
 ## Our Mission
 
 To rebuild small, everyday moments of trust and connection within local housing communities.
+
+## How to Run It:
+
+1. Set up a virtual environment (python -m venv) and pip install all dependencies.
+2. Install and set up Next.js. Further directions in frontend/README.md. 
+3. Run backend using python run.py after activating the virtual environment.
+4. Run app with npm run dev while in the frontend directory.

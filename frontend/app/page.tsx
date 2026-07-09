@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
+import Alert from '@mui/material/Alert';
 import Image from 'next/image';
 import { Inria_Serif, Inter } from 'next/font/google';
 import { useRouter } from 'next/navigation';
@@ -12,15 +13,36 @@ import { useRouter } from 'next/navigation';
 const inriaSerif = Inria_Serif({ subsets: ['latin'], weight: ['400', '700'] });
 const inter = Inter({ subsets: ['latin'] });
 
+const API_BASE = 'http://localhost:5000';
+
 export default function LoginPage() {
   const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    setError('');
     setLoading(true);
-    setTimeout(() => {
-      router.push('/home');
-    }, 3000);
+    try {
+      const res = await fetch(`${API_BASE}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        router.push('/home');
+      } else {
+        setError(data.error || 'Login failed. Please try again.');
+        setLoading(false);
+      }
+    } catch {
+      setError('Could not reach the server. Is the backend running?');
+      setLoading(false);
+    }
   };
 
   if (loading) {
@@ -79,13 +101,30 @@ export default function LoginPage() {
         <Typography color="text.secondary" sx={{ mb: 2, fontFamily: inriaSerif.style.fontFamily, fontSize: 20, fontWeight: 400 }}>
           Borrow and share with your community
         </Typography>
-        <TextField fullWidth label="Email or Username" variant="outlined" size="small" />
-        <TextField fullWidth label="Password" type="password" variant="outlined" size="small" />
+        {error && <Alert severity="error" sx={{ width: '100%' }}>{error}</Alert>}
+        <TextField
+          fullWidth
+          label="Email"
+          variant="outlined"
+          size="small"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <TextField
+          fullWidth
+          label="Password"
+          type="password"
+          variant="outlined"
+          size="small"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') handleLogin(); }}
+        />
         <Button fullWidth variant="contained" size="large" sx={{ borderRadius: 2 }} onClick={handleLogin}>
           Log In
         </Button>
         <Divider sx={{ width: '100%', fontFamily: inter.style.fontFamily }}>or</Divider>
-        <Button fullWidth variant="outlined" size="large" sx={{ borderRadius: 2 }}>
+        <Button fullWidth variant="outlined" size="large" sx={{ borderRadius: 2 }} onClick={() => router.push('/signUp')}>
           Create New Account
         </Button>
       </Box>
